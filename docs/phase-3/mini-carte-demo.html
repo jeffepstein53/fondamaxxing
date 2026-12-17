@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="atlas">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fondamaxxing · Phase 3 · Mini-carte et système de repérage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   1. Jetons de design (un bloc par thème)
+   ========================================================= */
+:root{
+  /* Niveaux : identiques dans tous les thèmes (lettre blanche, contraste ≥ 4,7) */
+  --lvD:#18803D; --lvI:#B35C00; --lvE:#C02035;
+}
+/* Familles, version encre (thèmes clairs) */
+[data-theme="atlas"],[data-theme="clair"],[data-theme="neo"]{
+  --c1:#4F5866;--c2:#B5551A;--c3:#2B4FA8;--c4:#2B7A4B;--c5:#1D6E9E;--c6:#B23A2C;
+  --c7:#7A5530;--c8:#6A3FB0;--c9:#B02E68;--c10:#667514;--c11:#0B7A70;--c12:#6B5F57;
+  --onfam:#FFFFFF; --gold:#A67C00; --tint:16%; --tintSub:12%;
+}
+/* Familles, version lumineuse (thèmes sombres) */
+[data-theme="sombre"],[data-theme="marches"]{
+  --c1:#B5BDC9;--c2:#F5A566;--c3:#8FA8FF;--c4:#7FD1A1;--c5:#6CC8F0;--c6:#F38B7E;
+  --c7:#D2B07E;--c8:#BFA0FF;--c9:#F28CBA;--c10:#CCD86A;--c11:#4FD8C6;--c12:#D4C6BA;
+  --onfam:#0F1218; --gold:#FFD24D; --tint:22%; --tintSub:16%;
+}
+[data-theme="atlas"]{
+  --bg:#F4EFE4;--surface:#FBF8F1;--surface2:#EFE7D6;--text:#1E2A3F;--muted:#6B675C;--line:#DCD2BE;
+  --accent:#23395B;--onaccent:#FBF8F1;--center:#1E2A3F;--oncenter:#FBF8F1;
+  --ft:"Source Sans 3",system-ui,sans-serif;--fh:Fraunces,Georgia,serif;--fhw:600;--fm:"Source Sans 3",system-ui,sans-serif;
+  --r:10px;--r2:14px;--mapbg:#F7F2E6;
+  --mapimg:linear-gradient(rgba(107,103,92,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(107,103,92,.10) 1px,transparent 1px);--mapsize:44px 44px;
+  --edges:curve;
+}
+[data-theme="clair"]{
+  --bg:#F6F7F9;--surface:#FFFFFF;--surface2:#F0F2F5;--text:#161B26;--muted:#5C6473;--line:#E0E4EA;
+  --accent:#1F2937;--onaccent:#FFFFFF;--center:#161B26;--oncenter:#FFFFFF;
+  --ft:Inter,system-ui,sans-serif;--fh:Inter,system-ui,sans-serif;--fhw:700;--fm:Inter,system-ui,sans-serif;
+  --r:10px;--r2:14px;--mapbg:#FBFCFD;--mapimg:none;--mapsize:auto;
+}
+[data-theme="sombre"]{
+  --bg:#0F1218;--surface:#171B23;--surface2:#1F2430;--text:#E8EBF0;--muted:#9AA3B2;--line:#2A303C;
+  --accent:#E8EBF0;--onaccent:#0F1218;--center:#E8EBF0;--oncenter:#0F1218;
+  --ft:Inter,system-ui,sans-serif;--fh:Inter,system-ui,sans-serif;--fhw:700;--fm:Inter,system-ui,sans-serif;
+  --r:10px;--r2:14px;--mapbg:#12151C;--mapimg:none;--mapsize:auto;
+}
+[data-theme="marches"]{
+  --bg:#0B0F17;--surface:#111827;--surface2:#1A2335;--text:#E6EAF2;--muted:#8C96AA;--line:#243047;
+  --accent:#38BDF8;--onaccent:#04121C;--center:#E6EAF2;--oncenter:#0B0F17;
+  --ft:Inter,system-ui,sans-serif;--fh:Inter,system-ui,sans-serif;--fhw:700;--fm:"JetBrains Mono",ui-monospace,monospace;
+  --r:6px;--r2:8px;--mapbg:#0D1320;
+  --mapimg:linear-gradient(rgba(56,189,248,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.07) 1px,transparent 1px);--mapsize:28px 28px;
+}
+[data-theme="neo"]{
+  --bg:#F5F6FB;--surface:#FFFFFF;--surface2:#EEF0FA;--text:#14162B;--muted:#5D6280;--line:#E2E5F0;
+  --accent:#5B5BF7;--onaccent:#FFFFFF;--center:#5B5BF7;--oncenter:#FFFFFF;
+  --ft:Inter,system-ui,sans-serif;--fh:"Space Grotesk",Inter,sans-serif;--fhw:700;--fm:"Space Grotesk",Inter,sans-serif;
+  --r:14px;--r2:18px;--mapbg:#FAFBFF;
+  --mapimg:radial-gradient(rgba(91,91,247,.16) 1.2px,transparent 1.3px);--mapsize:22px 22px;
+}
+
+/* =========================================================
+   2. Mise en page
+   ========================================================= */
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 var(--ft)}
+button{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 20px;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--fh);font-weight:var(--fhw);font-size:21px;letter-spacing:-.01em}
+.brand small{font:500 12px/1 var(--fm);color:var(--muted);margin-left:8px;letter-spacing:.06em;text-transform:uppercase}
+.themes{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.themes span{font-size:13px;color:var(--muted);margin-right:4px}
+.themes button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
+.themes button[aria-pressed="true"]{background:var(--accent);color:var(--onaccent);border-color:var(--accent);font-weight:600}
+main{max-width:1480px;margin:0 auto;padding:20px}
+.intro{max-width:900px;margin-bottom:16px}
+.intro h1{font-family:var(--fh);font-weight:var(--fhw);font-size:32px;line-height:1.12;margin:0 0 8px}
+.intro p{margin:4px 0;color:var(--muted)}
+.intro b{color:var(--text)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px;align-items:start}
+@media(max-width:1000px){.stage{grid-template-columns:1fr}}
+
+/* Carte */
+.mapcard{position:relative;height:min(80vh,780px);min-height:520px;border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;
+  background-color:var(--mapbg);background-image:var(--mapimg);background-size:var(--mapsize)}
+.mapcard:fullscreen{border-radius:0}
+#map{width:100%;height:100%;display:block;cursor:grab;touch-action:none;user-select:none}
+#map.dragging{cursor:grabbing}
+.toolbar{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;pointer-events:none;z-index:3}
+.toolbar>*{pointer-events:auto}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.seg button{border:0;background:transparent;padding:6px 10px;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--onaccent);font-weight:600}
+.tbtn{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:6px 10px;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.tbtn[aria-pressed="true"]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);font-weight:600}
+.search{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:6px 10px;font:inherit;font-size:13px;color:var(--text);width:190px}
+.search::placeholder{color:var(--muted)}
+.spacer{flex:1}
+.progress{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:6px 10px;font-size:12.5px;min-width:170px}
+.progress .tr{display:block;height:6px;border-radius:9px;background:var(--surface2);margin-top:4px;overflow:hidden}
+.progress .tr b{display:block;height:100%;background:var(--accent);transition:width .3s}
+.zoom{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;z-index:3}
+.zoom button{width:38px;height:38px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);font-size:18px;cursor:pointer;line-height:1}
+.hint{position:absolute;right:58px;bottom:12px;font-size:12px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:4px 8px;z-index:2}
+@media(max-width:700px){.hint{display:none}}
+
+/* Nœuds SVG */
+.node{cursor:pointer;transition:opacity .2s}
+.node:focus{outline:none}
+.node:focus-visible .focusring,.node.sel .focusring{opacity:1}
+.focusring{opacity:0;transition:opacity .15s}
+.dim{opacity:.14}
+.edge{transition:opacity .2s}
+
+/* Carte d'aperçu */
+.preview{position:absolute;left:10px;bottom:10px;width:min(380px,calc(100% - 70px));background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);
+  box-shadow:0 12px 32px rgba(0,0,0,.18);padding:16px 18px;z-index:4;display:none}
+.preview.on{display:block;animation:up .18s ease-out}
+@keyframes up{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.preview h3{font-family:var(--fh);font-weight:var(--fhw);font-size:23px;line-height:1.15;margin:8px 0 6px}
+.preview p{margin:6px 0;font-size:14.5px}
+.preview .pre{font-size:13.5px;color:var(--muted)}
+.preview .pre a{color:var(--text);text-decoration:underline;text-decoration-style:dotted;cursor:pointer}
+.preview .x{position:absolute;top:8px;right:10px;border:0;background:transparent;font-size:20px;cursor:pointer;color:var(--muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.chip svg{flex:none}
+.chip.gold{border-color:var(--gold)}
+.chip.done{background:var(--text);color:var(--surface);border-color:var(--text)}
+.fnum{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:11px;font-weight:700;color:var(--onfam)}
+.lvl{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:11px;font-weight:700;color:#fff}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--onaccent);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+
+/* Légende */
+.legend{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:4px 16px 14px;position:sticky;top:72px;max-height:calc(100vh - 90px);overflow:auto}
+@media(max-width:1000px){.legend{position:static;max-height:none}}
+.legend summary{cursor:pointer;list-style:none;font-family:var(--fh);font-weight:var(--fhw);font-size:19px;padding:10px 0 4px}
+.legend summary::-webkit-details-marker{display:none}
+.legend summary:after{content:" ▾";font-size:13px;color:var(--muted)}
+.legend h4{font:600 11.5px/1 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+.lrow{display:flex;align-items:center;gap:9px;font-size:13.5px;margin:5px 0}
+.lrow svg{flex:none}
+.lrow small{color:var(--muted)}
+.fams{display:grid;grid-template-columns:1fr;gap:3px}
+.fam{display:flex;align-items:center;gap:8px;font-size:13px}
+.fam i{width:22px;height:14px;border-radius:4px;flex:none}
+
+/* Sections sous la carte */
+.below{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+@media(max-width:1000px){.below{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:18px 20px}
+.card h2{font-family:var(--fh);font-weight:var(--fhw);font-size:22px;margin:0 0 4px}
+.card>p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+.label{font:600 11.5px/1 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 0 8px;display:block}
+.list{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.li{display:flex;align-items:center;gap:10px;padding:9px 12px;font-size:14.5px;border-top:1px solid var(--line);background:var(--surface)}
+.li:first-child{border-top:0}
+.li .t{flex:1}
+.li .order{font:600 12px/1 var(--fm);color:var(--muted);width:18px}
+.fhead{border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;background:var(--surface)}
+.crumb{font-size:13px;color:var(--muted)}
+.fhead h3{font-family:var(--fh);font-weight:var(--fhw);font-size:28px;margin:6px 0 10px;line-height:1.1}
+table.rules{width:100%;border-collapse:collapse;font-size:14.5px}
+table.rules td{padding:8px 6px;border-top:1px solid var(--line);vertical-align:middle}
+table.rules td:first-child{width:150px;font-weight:600}
+table.rules tr:first-child td{border-top:0}
+.foot{margin-top:22px;font-size:13px;color:var(--muted)}
+@media(max-width:700px){
+  .top{position:static;padding:10px 14px}
+  .themes{margin-left:0}
+  .themes button{padding:4px 10px;font-size:12.5px}
+  main{padding:14px}
+  .intro h1{font-size:26px}
+  .mapcard{height:76vh;min-height:480px}
+  .toolbar{gap:5px}
+  .toolbar .txt{display:none}
+  .seg button{padding:6px 8px}
+  .search{width:150px}
+  .progress{min-width:0;padding:4px 8px;font-size:11.5px}
+  .zoom button{width:34px;height:34px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Fondamaxxing<small>Phase 3 · démo</small></div>
+  <div class="themes" role="group" aria-label="Thème">
+    <span>Thème :</span>
+    <button data-set-theme="atlas" aria-pressed="true">Atlas</button>
+    <button data-set-theme="clair" aria-pressed="false">Clair</button>
+    <button data-set-theme="sombre" aria-pressed="false">Sombre</button>
+    <button data-set-theme="marches" aria-pressed="false">Salle des marchés</button>
+    <button data-set-theme="neo" aria-pressed="false">Néo-pédago</button>
+  </div>
+</header>
+
+<main>
+  <div class="intro">
+    <h1>Le système de repérage, sur une mini-carte</h1>
+    <p>Les <b>12 familles</b> sont toutes présentes. Deux d'entre elles, <b>Macroéconomie</b> et <b>Monnaie et taux</b>, sont dépliées pour montrer tous les repères : les 7 formes, les 3 niveaux, les essentiels, les concepts appris et les prérequis. <b>Histoire</b> est masquée pour montrer la restauration.</p>
+    <p><b>À essayer :</b> clique sur un concept (aperçu), marque-le appris, filtre par niveau, cherche un mot, replie une famille, change de thème en haut. Pour se déplacer : glisser, molette, ou boutons + / −.</p>
+  </div>
+
+  <div class="stage">
+    <div class="mapcard" id="mapcard">
+      <div class="toolbar">
+        <div class="seg" role="group" aria-label="Filtrer par niveau">
+          <button data-level="all" aria-pressed="true">Tous</button>
+          <button data-level="D" aria-pressed="false"><span class="lvl" style="background:var(--lvD)">D</span><span class="txt">Débutant</span></button>
+          <button data-level="I" aria-pressed="false"><span class="lvl" style="background:var(--lvI)">I</span><span class="txt">Interm.</span></button>
+          <button data-level="E" aria-pressed="false"><span class="lvl" style="background:var(--lvE)">E</span><span class="txt">Expert</span></button>
+        </div>
+        <button class="tbtn" id="essBtn" aria-pressed="false"><span style="color:var(--gold)">★</span><span class="txt">Essentiels</span></button>
+        <input class="search" id="search" type="search" placeholder="🔍 Rechercher un concept…" aria-label="Rechercher un concept">
+        <button class="tbtn" id="restoreBtn" hidden>👁 1 branche masquée · Restaurer</button>
+        <span class="spacer"></span>
+        <div class="progress" aria-live="polite"><span id="progTxt">Appris : 0 / 10</span><span class="tr"><b id="progBar" style="width:0%"></b></span></div>
+      </div>
+      <svg id="map" role="application" aria-label="Carte interactive Fondamaxxing (démo)"></svg>
+      <div class="zoom">
+        <button id="zin" title="Zoomer" aria-label="Zoomer">+</button>
+        <button id="zout" title="Dézoomer" aria-label="Dézoomer">−</button>
+        <button id="zfit" title="Recentrer" aria-label="Recentrer">⟲</button>
+        <button id="zfull" title="Plein écran" aria-label="Plein écran">⛶</button>
+      </div>
+      <div class="hint">Glisser pour se déplacer · molette pour zoomer</div>
+      <div class="preview" id="preview" role="dialog" aria-live="polite"></div>
+    </div>
+
+    <details class="legend" id="legend" open>
+      <summary>Légende</summary>
+      <h4>Couleur = famille</h4>
+      <div class="fams" id="legFams"></div>
+      <div class="lrow" style="margin-top:8px"><svg width="62" height="22" id="legSub"></svg><span>Sous-branche : <small>même couleur, en plus clair</small></span></div>
+      <h4>Forme = nature de la notion</h4>
+      <div id="legShapes"></div>
+      <h4>Badge = niveau</h4>
+      <div class="lrow"><span class="lvl" style="background:var(--lvD)">D</span>Débutant <small>(vert)</small></div>
+      <div class="lrow"><span class="lvl" style="background:var(--lvI)">I</span>Intermédiaire <small>(orange)</small></div>
+      <div class="lrow"><span class="lvl" style="background:var(--lvE)">E</span>Expert <small>(rouge)</small></div>
+      <h4>Autres repères</h4>
+      <div id="legMarks"></div>
+    </details>
+  </div>
+
+  <div class="below">
+    <div class="card">
+      <h2>Les mêmes repères partout</h2>
+      <p>Une notion garde exactement les mêmes codes sur la carte, dans les listes et en haut de sa fiche.</p>
+      <span class="label">Dans une liste (page de la sous-branche « Inflation et prix »)</span>
+      <div class="list" id="sampleList"></div>
+      <span class="label">En haut d'une fiche</span>
+      <div class="fhead" id="sampleHead"></div>
+    </div>
+    <div class="card">
+      <h2>Les règles du système</h2>
+      <p>À valider. Chaque information est donnée par au moins deux signaux : la couleur n'est jamais seule.</p>
+      <table class="rules" id="rules"></table>
+    </div>
+  </div>
+  <p class="foot">Démo de validation. Les contrastes de toutes les couleurs ont été vérifiés : texte blanc sur les pastilles de famille ≥ 4,9:1, traits sur le fond ≥ 4,3:1, et les 12 couleurs sont bien distinctes deux à deux, en clair comme en sombre. Les données de la démo (concepts, prérequis, résumés) sont des exemples.</p>
+</main>
+
+<script>
+/* =========================================================
+   3. Données de la démo
+   ========================================================= */
+const FAMILIES = [
+  {n:1,  label:"Fondations",              name:"Fondations et prérequis",            count:24},
+  {n:2,  label:"Microéconomie",           name:"Microéconomie",                      count:38},
+  {n:3,  label:"Macroéconomie",           name:"Macroéconomie",                      count:62},
+  {n:4,  label:"Monnaie et taux",         name:"Monnaie, banques centrales et taux", count:53},
+  {n:5,  label:"Marchés",                 name:"Marchés et instruments",             count:60},
+  {n:6,  label:"Géopolitique",            name:"Géopolitique",                       count:47},
+  {n:7,  label:"Matières premières",      name:"Matières premières et énergie",      count:25},
+  {n:8,  label:"Analyse technique",       name:"Analyse technique",                  count:45},
+  {n:9,  label:"Finance comportementale", name:"Finance comportementale",            count:33},
+  {n:10, label:"Risque et portefeuille",  name:"Risque et portefeuille",             count:38},
+  {n:11, label:"Données et actualité",    name:"Données, indicateurs et actualité",  count:33},
+  {n:12, label:"Histoire et cadre",       name:"Histoire, cadre légal et grands débats", count:39}
+];
+const SHAPES = {
+  circle:  "Concept, notion",
+  tri:     "Théorie, loi, modèle",
+  square:  "Méthode, outil",
+  hex:     "Indicateur, mesure",
+  diamond: "Piège, idée reçue",
+  capsule: "Événement, cas pratique",
+  pent:    "Acteur, institution"
+};
+const LEVELS = {D:"Débutant", I:"Intermédiaire", E:"Expert"};
+const SUBS = [
+  {id:"s-emp", fam:3, name:"Emploi et chômage",   x:842, y:150},
+  {id:"s-inf", fam:3, name:"Inflation et prix",   x:885, y:272},
+  {id:"s-pol", fam:4, name:"Politique monétaire", x:912, y:408},
+  {id:"s-bc",  fam:4, name:"Banques centrales",   x:850, y:548}
+];
+const CONCEPTS = [
+  {id:"chomage",   sub:"s-emp", s:"hex",     lv:"D", star:1, x:792,  y:52,  t:"Taux de chômage", sum:"La part des personnes qui cherchent un emploi sans en trouver, parmi toutes celles qui travaillent ou en cherchent un."},
+  {id:"phillips",  sub:"s-emp", s:"tri",     lv:"I", star:1, x:995,  y:70,  t:"Courbe de Phillips", sum:"L'idée qu'un chômage bas s'accompagne d'une inflation plus forte. Un lien réel mais instable, qui change selon les époques.", pre:["chomage","inflation"]},
+  {id:"inflation", sub:"s-inf", s:"circle",  lv:"D", star:1, x:1062, y:196, t:"Inflation", sum:"La hausse générale et durable des prix : avec le même argent, tu achètes moins de choses.", learned:1},
+  {id:"base",      sub:"s-inf", s:"diamond", lv:"I",         x:1158, y:288, t:"Effets de base", sum:"Quand un chiffre d'inflation bouge surtout parce que le mois de comparaison, un an plus tôt, était exceptionnel.", pre:["inflation"]},
+  {id:"hyper",     sub:"s-inf", s:"capsule", lv:"I",         x:1010, y:330, t:"Hyperinflation", sum:"Quand les prix s'emballent au point que la monnaie perd presque toute sa valeur.", pre:["inflation"]},
+  {id:"directeur", sub:"s-pol", s:"hex",     lv:"D", star:1, x:1112, y:432, t:"Taux directeur", sum:"Le taux fixé par la banque centrale. Il sert de référence à tous les autres taux de l'économie.", pre:["inflation"]},
+  {id:"communique",sub:"s-pol", s:"square",  lv:"I", star:1, x:1160, y:540, t:"Lire un communiqué", full:"Lire un communiqué de banque centrale", sum:"La méthode pour repérer, mot par mot, ce qui a changé dans le message d'une banque centrale.", pre:["directeur"]},
+  {id:"taylor",    sub:"s-pol", s:"tri",     lv:"E",         x:1028, y:566, t:"Règle de Taylor", sum:"Une formule qui suggère un niveau « logique » de taux directeur selon l'inflation et l'activité économique.", pre:["directeur","inflation"]},
+  {id:"fed",       sub:"s-bc",  s:"pent",    lv:"D", star:1, x:955,  y:658, t:"Fed", full:"Réserve fédérale américaine (Fed)", sum:"La banque centrale des États-Unis. Ses décisions font bouger les marchés du monde entier.", learned:1},
+  {id:"lolr",      sub:"s-bc",  s:"circle",  lv:"I",         x:790,  y:668, t:"Prêteur en dernier ressort", sum:"Le rôle de la banque centrale qui prête aux banques en panique pour éviter l'effondrement du système.", pre:["fed"]}
+];
+const PREREQ_LINES = [["inflation","directeur"],["directeur","taylor"],["chomage","phillips"]];
+const CENTER = {x:420, y:380};
+const RX = 292, RY = 238;
+
+/* État (sauvegardé dans le navigateur) */
+const KEY = "fondamaxxing-demo-phase3";
+let state = {theme:"atlas", learned:CONCEPTS.filter(c=>c.learned).map(c=>c.id), hidden:[12], collapsed:[], level:"all", essOnly:false, q:"", sel:null};
+try{ Object.assign(state, JSON.parse(localStorage.getItem(KEY)||"{}"), {sel:null, q:""}); }catch(e){}
+const save = ()=>{ try{ localStorage.setItem(KEY, JSON.stringify({theme:state.theme, learned:state.learned, hidden:state.hidden, collapsed:state.collapsed, level:state.level, essOnly:state.essOnly})); }catch(e){} };
+
+/* =========================================================
+   4. Dessin
+   ========================================================= */
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const famPos = n => { const a = (-90 + 30*(n-1)) * Math.PI/180, k = (n===1||n===7) ? 1.16 : 1; return {x:CENTER.x + RX*Math.cos(a), y:CENTER.y + RY*k*Math.sin(a)}; };
+const meas = (()=>{ const c=document.createElement("canvas").getContext("2d"); return (txt, size, weight, fam)=>{ c.font=`${weight} ${size}px ${fam}`; return c.measureText(txt).width; }; })();
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+
+function shape(type, x, y, s, attrs){
+  if(type==="circle")  return `<circle cx="${x}" cy="${y}" r="${s}" ${attrs}/>`;
+  if(type==="square")  return `<rect x="${x-s}" y="${y-s}" width="${2*s}" height="${2*s}" rx="${(s*.36).toFixed(1)}" ${attrs}/>`;
+  if(type==="capsule") return `<rect x="${x-s*1.6}" y="${y-s*.82}" width="${s*3.2}" height="${s*1.64}" rx="${(s*.82).toFixed(1)}" ${attrs}/>`;
+  let p=[];
+  if(type==="tri")     p=[[x,y-s*1.25],[x+s*1.2,y+s*.85],[x-s*1.2,y+s*.85]];
+  if(type==="diamond") p=[[x,y-s*1.32],[x+s*1.2,y],[x,y+s*1.32],[x-s*1.2,y]];
+  if(type==="hex")  for(let k=0;k<6;k++){const a=Math.PI/180*(60*k);p.push([x+s*1.13*Math.cos(a),y+s*1.13*Math.sin(a)]);}
+  if(type==="pent") for(let k=0;k<5;k++){const a=Math.PI/180*(-90+72*k);p.push([x+s*1.18*Math.cos(a),y+s*1.18*Math.sin(a)]);}
+  return `<polygon points="${p.map(q=>q.map(v=>v.toFixed(1)).join(",")).join(" ")}" ${attrs}/>`;
+}
+const halfH = (t,s)=> t==="diamond"? s*1.32 : t==="tri"? s*1.25 : t==="capsule"? s*.82 : t==="pent"? s*1.18 : t==="hex"? s*1.0 : s;
+const halfW = (t,s)=> t==="capsule"? s*1.6 : t==="hex"? s*1.13 : t==="diamond"||t==="tri"? s*1.2 : s;
+
+function edge(a, b, attrs){
+  if(css("--edges")!=="curve") return `<line class="edge" x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" ${attrs}/>`;
+  const mx=(a.x+b.x)/2, my=(a.y+b.y)/2, dx=b.x-a.x, dy=b.y-a.y;
+  return `<path class="edge" d="M${a.x.toFixed(1)},${a.y.toFixed(1)} Q${(mx-dy*.14).toFixed(1)},${(my+dx*.14).toFixed(1)} ${b.x.toFixed(1)},${b.y.toFixed(1)}" fill="none" ${attrs}/>`;
+}
+function badge(x, y, lv){
+  return `<circle cx="${x}" cy="${y}" r="9" style="fill:var(--lv${lv});stroke:var(--surface)" stroke-width="2"/>
+          <text x="${x}" y="${y+3.8}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" style="font-family:Inter,system-ui,sans-serif">${lv}</text>`;
+}
+function check(x, y){
+  return `<circle cx="${x}" cy="${y}" r="9" style="fill:var(--text);stroke:var(--surface)" stroke-width="2"/>
+          <path d="M${x-4},${y+.3} l2.8,2.9 l5.2,-5.6" fill="none" style="stroke:var(--surface)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+function star(x, y){
+  return `<text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" style="fill:var(--gold);stroke:var(--surface);stroke-width:3;paint-order:stroke" font-weight="700">★</text>`;
+}
+
+function visible(c){
+  if(state.level!=="all" && c.lv!==state.level) return false;
+  if(state.essOnly && !c.star) return false;
+  if(state.q){ const q=state.q.toLowerCase(); if(!(c.t+" "+(c.full||"")+" "+c.sum).toLowerCase().includes(q)) return false; }
+  return true;
+}
+
+function render(){
+  const ft = css("--ft"), fh = css("--fh");
+  const S = 17;
+  let g = `<defs><marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker></defs>`;
+  const filtering = state.level!=="all" || state.essOnly || state.q;
+  // familles : liens
+  FAMILIES.forEach(f=>{ const p=famPos(f.n); const hid=state.hidden.includes(f.n);
+    g += edge(CENTER, p, `style="stroke:var(--c${f.n})" stroke-width="3.4" stroke-opacity="${hid?.18:.5}" ${hid?'stroke-dasharray="3 6"':''}`); });
+  // sous-branches et concepts des familles dépliées
+  const open = n => !state.hidden.includes(n) && !state.collapsed.includes(n);
+  SUBS.filter(s=>open(s.fam)).forEach(s=>{ g += edge(famPos(s.fam), s, `style="stroke:var(--c${s.fam})" stroke-width="2.2" stroke-opacity=".6"`); });
+  CONCEPTS.forEach(c=>{ const s=SUBS.find(q=>q.id===c.sub); if(!open(s.fam)) return;
+    const dim = filtering && !visible(c);
+    g += edge(s, c, `style="stroke:var(--c${s.fam})" stroke-width="1.5" stroke-opacity="${dim?.12:.65}"`); });
+  // prérequis (pointillés fléchés)
+  PREREQ_LINES.forEach(([a,b])=>{ const A=CONCEPTS.find(c=>c.id===a), B=CONCEPTS.find(c=>c.id===b);
+    const fa=SUBS.find(q=>q.id===A.sub).fam, fb=SUBS.find(q=>q.id===B.sub).fam; if(!open(fa)||!open(fb)) return;
+    const d=Math.hypot(B.x-A.x,B.y-A.y), ka=(halfH(A.s,S)+10)/d, kb=(halfH(B.s,S)+12)/d;
+    const p1={x:A.x+(B.x-A.x)*ka,y:A.y+(B.y-A.y)*ka}, p2={x:B.x-(B.x-A.x)*kb,y:B.y-(B.y-A.y)*kb};
+    const dim = filtering && !(visible(A)&&visible(B));
+    g += `<line class="edge" x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" style="stroke:var(--muted)" stroke-width="2" stroke-dasharray="0.1 5.5" stroke-linecap="round" marker-end="url(#arrow)" opacity="${dim?.15:1}"/>`;
+  });
+  // concepts
+  CONCEPTS.forEach(c=>{ const s=SUBS.find(q=>q.id===c.sub); if(!open(s.fam)) return;
+    const learned = state.learned.includes(c.id), dim = filtering && !visible(c);
+    const fill = learned ? `fill:var(--c${s.fam})` : `fill:color-mix(in srgb, var(--c${s.fam}) var(--tint), var(--surface))`;
+    const label = `${c.full||c.t}, ${SHAPES[c.s]}, niveau ${LEVELS[c.lv]}${c.star?", essentiel":""}${learned?", appris":""}`;
+    let n = `<g class="node${dim?" dim":""}${state.sel===c.id?" sel":""}" data-id="${c.id}" tabindex="0" role="button" aria-label="${esc(label)}">`;
+    n += shape(c.s, c.x, c.y, S+11, `class="focusring" fill="none" style="stroke:var(--accent)" stroke-width="2" stroke-dasharray="4 3"`);
+    if(c.star) n += shape(c.s, c.x, c.y, S+5.5, `fill="none" style="stroke:var(--gold)" stroke-width="3"`);
+    n += shape(c.s, c.x, c.y, S, `style="${fill};stroke:var(--c${s.fam})" stroke-width="2.4"`);
+    const hw = halfW(c.s,S), hh = halfH(c.s,S);
+    n += badge(c.x + hw + 4, c.y - hh - 2, c.lv);
+    if(c.star) n += star(c.x - hw - 5, c.y - hh - 2);
+    if(learned) n += check(c.x + hw + 4, c.y + hh + 2);
+    const ly = c.y + hh + (c.star?8:4) + 16;
+    n += `<text x="${c.x}" y="${ly}" text-anchor="middle" font-size="14.5" font-weight="${c.star?700:500}" style="fill:var(--text);font-family:${ft};stroke:var(--mapbg);stroke-width:4;paint-order:stroke">${esc(c.t)}</text>`;
+    g += n + `</g>`;
+  });
+  // sous-branches
+  SUBS.forEach(s=>{ if(!open(s.fam)) return;
+    const w = meas(s.name, 13.5, 600, ft) + 26;
+    g += `<g class="node" data-sub="${s.id}" tabindex="0" role="button" aria-label="${esc("Sous-branche "+s.name)}">
+      <rect x="${s.x-w/2}" y="${s.y-14}" width="${w}" height="28" rx="14" style="fill:color-mix(in srgb, var(--c${s.fam}) var(--tintSub), var(--surface));stroke:var(--c${s.fam})" stroke-width="1.6"/>
+      <text x="${s.x}" y="${s.y+4.8}" text-anchor="middle" font-size="13.5" font-weight="600" style="fill:var(--c${s.fam});font-family:${ft}">${esc(s.name)}</text></g>`;
+  });
+  // familles
+  FAMILIES.forEach(f=>{ const p=famPos(f.n), hid=state.hidden.includes(f.n), col=state.collapsed.includes(f.n);
+    const expandable = SUBS.some(s=>s.fam===f.n);
+    const openNow = expandable && !col, tag = openNow ? "−" : "+"+f.count;
+    const bw = meas(tag, 11.5, 700, "Inter")+12;
+    const tw = meas(f.label, 14.5, hid?600:700, ft), w = 36 + tw + 10 + (hid ? 24 : bw + 10), h = 32, x0 = p.x - w/2;
+    let n = `<g class="node" data-fam="${f.n}" tabindex="0" role="button" aria-label="${esc("Famille "+f.n+" : "+f.name+(hid?", masquée":""))}">`;
+    if(hid){
+      n += `<rect x="${x0}" y="${p.y-h/2}" width="${w}" height="${h}" rx="${h/2}" style="fill:var(--surface);stroke:var(--muted)" stroke-width="1.6" stroke-dasharray="5 4" opacity=".9"/>`;
+      n += `<circle cx="${x0+18}" cy="${p.y}" r="10.5" style="fill:color-mix(in srgb, var(--c${f.n}) 45%, var(--surface))"/>`;
+      n += `<text x="${x0+18}" y="${p.y+4.2}" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:var(--text);font-family:Inter,sans-serif">${f.n}</text>`;
+      n += `<text x="${x0+36}" y="${p.y+5}" font-size="14.5" font-weight="600" style="fill:var(--muted);font-family:${ft}">${esc(f.label)}</text>`;
+      n += `<text x="${x0+w-14}" y="${p.y+5}" text-anchor="end" font-size="13" style="fill:var(--muted)">⊘</text>`;
+    } else {
+      n += `<rect x="${x0}" y="${p.y-h/2}" width="${w}" height="${h}" rx="${h/2}" style="fill:var(--c${f.n})"/>`;
+      n += `<circle cx="${x0+18}" cy="${p.y}" r="10.5" style="fill:var(--onfam)"/>`;
+      n += `<text x="${x0+18}" y="${p.y+4.2}" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:var(--c${f.n});font-family:Inter,sans-serif">${f.n}</text>`;
+      n += `<text x="${x0+36}" y="${p.y+5}" font-size="14.5" font-weight="700" style="fill:var(--onfam);font-family:${ft}">${esc(f.label)}</text>`;
+      const bx = x0+w-bw-6;
+      n += `<rect x="${bx}" y="${p.y-9.5}" width="${bw}" height="19" rx="9.5" style="fill:var(--onfam)" opacity=".92"/>`;
+      n += `<text x="${bx+bw/2}" y="${p.y+4}" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:var(--c${f.n});font-family:Inter,sans-serif">${tag}</text>`;
+    }
+    g += n + `</g>`;
+  });
+  // centre
+  const cw = meas("Fondamaxxing", 24, 700, fh) + 44;
+  g += `<g class="node" data-center="1" tabindex="0" role="button" aria-label="Fondamaxxing : ouvrir la page du domaine">
+    <rect x="${CENTER.x-cw/2}" y="${CENTER.y-29}" width="${cw}" height="58" rx="${Math.min(parseFloat(css("--r"))*1.6,29)}" style="fill:var(--center)"/>
+    <text x="${CENTER.x}" y="${CENTER.y+8.5}" text-anchor="middle" font-size="24" font-weight="700" style="fill:var(--oncenter);font-family:${fh}">Fondamaxxing</text></g>`;
+  svg.innerHTML = g;
+  updateProgress();
+  document.getElementById("restoreBtn").hidden = state.hidden.length===0;
+  document.getElementById("restoreBtn").textContent = `👁 ${state.hidden.length} branche${state.hidden.length>1?"s":""} masquée${state.hidden.length>1?"s":""} · Restaurer`;
+}
+
+/* =========================================================
+   5. Aperçu, interactions
+   ========================================================= */
+function shapeIcon(type, color, size=18, filled=false){
+  const s=size/2-2.5, c=size/2;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true">${shape(type,c,c,type==="capsule"?s*.6:type==="diamond"||type==="tri"?s*.78:s*.88,`style="fill:${filled?color:`color-mix(in srgb, ${color} var(--tint), var(--surface))`};stroke:${color}" stroke-width="1.8"`)}</svg>`;
+}
+const famChip = n => { const f=FAMILIES[n-1]; return `<span class="chip"><span class="fnum" style="background:var(--c${n})">${n}</span>${esc(f.name)}</span>`; };
+const lvlChip = lv => `<span class="chip"><span class="lvl" style="background:var(--lv${lv})">${lv}</span>${LEVELS[lv]}</span>`;
+
+function openPreview(html){ const p=document.getElementById("preview"); p.innerHTML=`<button class="x" aria-label="Fermer">×</button>`+html; p.classList.add("on"); }
+function closePreview(){ document.getElementById("preview").classList.remove("on"); state.sel=null; render(); }
+
+function previewConcept(id){
+  const c=CONCEPTS.find(q=>q.id===id), s=SUBS.find(q=>q.id===c.sub), learned=state.learned.includes(id);
+  state.sel=id; render();
+  const pre=(c.pre||[]).map(p=>{ const P=CONCEPTS.find(q=>q.id===p); return `<a data-go="${p}">${esc(P.full||P.t)}</a>`; }).join(", ");
+  openPreview(`
+    <div class="chips">${famChip(s.fam)}</div>
+    <h3>${esc(c.full||c.t)}</h3>
+    <div class="chips">
+      <span class="chip">${shapeIcon(c.s,`var(--c${s.fam})`,18,learned)}${SHAPES[c.s]}</span>
+      ${lvlChip(c.lv)}
+      ${c.star?`<span class="chip gold"><span style="color:var(--gold)">★</span>Essentiel</span>`:""}
+      ${learned?`<span class="chip done">✓ Appris</span>`:""}
+    </div>
+    <p>${esc(c.sum)}</p>
+    <p class="pre">${pre?`<b style="color:var(--text)">┄ À voir avant :</b> ${pre}`:"Aucun prérequis dans cette démo."}</p>
+    <p class="pre">Sous-branche : ${esc(s.name)}</p>
+    <div class="actions">
+      <button class="btn" disabled title="Dans la démo, les fiches ne sont pas encore écrites">Ouvrir la fiche →</button>
+      <button class="btn ghost" data-learn="${id}">${learned?"Retirer « appris »":"✓ Marquer appris"}</button>
+      <button class="btn ghost" data-hide="${s.fam}">Masquer la branche</button>
+    </div>`);
+}
+function previewFamily(n){
+  const f=FAMILIES[n-1], hid=state.hidden.includes(n), expandable=SUBS.some(s=>s.fam===n), col=state.collapsed.includes(n);
+  state.sel=null; render();
+  openPreview(`
+    <div class="chips">${famChip(n)}</div>
+    <h3>${esc(f.name)}</h3>
+    <p>${hid?"Cette branche est <b>masquée</b>. Tu peux la restaurer à tout moment.":`${f.count} concepts dans cette famille.${expandable?"":" Dans la démo, seules Macroéconomie et Monnaie et taux sont détaillées."}`}</p>
+    <div class="actions">
+      ${hid?`<button class="btn" data-restore="${n}">👁 Restaurer la branche</button>`:`<button class="btn" disabled title="Démo">Ouvrir la page de la famille →</button>`}
+      ${!hid&&expandable?`<button class="btn ghost" data-toggle="${n}">${col?"Déplier":"Replier"}</button>`:""}
+      ${!hid?`<button class="btn ghost" data-hide="${n}">Masquer la branche</button>`:""}
+    </div>`);
+}
+function previewSub(id){
+  const s=SUBS.find(q=>q.id===id), list=CONCEPTS.filter(c=>c.sub===id);
+  state.sel=null; render();
+  openPreview(`<div class="chips">${famChip(s.fam)}</div><h3>${esc(s.name)}</h3>
+    <p>${list.length} concepts dans la démo : ${list.map(c=>`<a data-go="${c.id}" style="text-decoration:underline dotted;cursor:pointer">${esc(c.full||c.t)}</a>`).join(", ")}.</p>
+    <div class="actions"><button class="btn" disabled title="Démo">Ouvrir la sous-branche →</button></div>`);
+}
+function previewCenter(){
+  state.sel=null; render();
+  openPreview(`<h3>Fondamaxxing</h3><p>Le centre de la carte ouvre la <b>page du domaine</b> : définition, périmètre, histoire, vue d'ensemble des 12 familles, niveaux et parcours.</p>
+    <div class="actions"><button class="btn" disabled title="Démo">Ouvrir la page du domaine →</button></div>`);
+}
+
+function updateProgress(){
+  const n=state.learned.length, t=CONCEPTS.length;
+  document.getElementById("progTxt").textContent = `Appris : ${n} / ${t} (démo)`;
+  document.getElementById("progBar").style.width = (100*n/t)+"%";
+}
+
+/* =========================================================
+   6. Déplacement et zoom
+   ========================================================= */
+const svg = document.getElementById("map");
+const NARROW = () => svg.clientWidth < 700;
+const BASE_WIDE = {x:-30, y:-88, w:1290, h:900}, BASE_NARROW = {x:150, y:-150, w:560, h:1000};
+let BASE = NARROW() ? BASE_NARROW : BASE_WIDE;
+let vb = {...BASE};
+const applyVB = ()=> svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+function zoomAt(f, cx, cy){
+  const nw=Math.min(Math.max(vb.w*f, 260), 2600), k=nw/vb.w;
+  vb.x = cx-(cx-vb.x)*k; vb.y = cy-(cy-vb.y)*k; vb.w=nw; vb.h=vb.h*k; applyVB();
+}
+function toSvg(e){ const r=svg.getBoundingClientRect(); const s=Math.max(vb.w/r.width, vb.h/r.height);
+  const ox=(r.width*s-vb.w)/2, oy=(r.height*s-vb.h)/2; return {x:vb.x-ox+(e.clientX-r.left)*s, y:vb.y-oy+(e.clientY-r.top)*s}; }
+svg.addEventListener("wheel", e=>{ e.preventDefault(); const p=toSvg(e); zoomAt(e.deltaY>0?1.12:1/1.12, p.x, p.y); }, {passive:false});
+let drag=null, moved=false;
+svg.addEventListener("pointerdown", e=>{ drag={x:e.clientX,y:e.clientY,vx:vb.x,vy:vb.y}; moved=false; });
+window.addEventListener("pointermove", e=>{ if(!drag) return; const r=svg.getBoundingClientRect(), s=Math.max(vb.w/r.width, vb.h/r.height);
+  const dx=e.clientX-drag.x, dy=e.clientY-drag.y; if(Math.abs(dx)+Math.abs(dy)>4){ moved=true; svg.classList.add("dragging"); }
+  if(moved){ vb.x=drag.vx-dx*s; vb.y=drag.vy-dy*s; applyVB(); } });
+window.addEventListener("pointerup", ()=>{ drag=null; svg.classList.remove("dragging"); });
+document.getElementById("zin").onclick = ()=> zoomAt(1/1.25, vb.x+vb.w/2, vb.y+vb.h/2);
+document.getElementById("zout").onclick = ()=> zoomAt(1.25, vb.x+vb.w/2, vb.y+vb.h/2);
+document.getElementById("zfit").onclick = ()=>{ vb={...BASE}; applyVB(); };
+document.getElementById("zfull").onclick = ()=>{ const m=document.getElementById("mapcard"); document.fullscreenElement? document.exitFullscreen() : m.requestFullscreen && m.requestFullscreen(); };
+
+/* Clics sur la carte */
+function activate(target){
+  const n=target.closest(".node"); if(!n) return;
+  if(n.dataset.id) previewConcept(n.dataset.id);
+  else if(n.dataset.fam) previewFamily(+n.dataset.fam);
+  else if(n.dataset.sub) previewSub(n.dataset.sub);
+  else if(n.dataset.center) previewCenter();
+}
+svg.addEventListener("click", e=>{ if(moved) return; activate(e.target); });
+svg.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); activate(e.target); } });
+document.getElementById("preview").addEventListener("click", e=>{
+  const t=e.target.closest("button,a"); if(!t) return;
+  if(t.classList.contains("x")) return closePreview();
+  if(t.dataset.go) return previewConcept(t.dataset.go);
+  if(t.dataset.learn){ const id=t.dataset.learn; state.learned = state.learned.includes(id)? state.learned.filter(x=>x!==id) : [...state.learned,id]; save(); return previewConcept(id); }
+  if(t.dataset.hide){ const n=+t.dataset.hide; state.hidden=[...new Set([...state.hidden,n])]; save(); closePreview(); return; }
+  if(t.dataset.restore){ const n=+t.dataset.restore; state.hidden=state.hidden.filter(x=>x!==n); save(); return previewFamily(n); }
+  if(t.dataset.toggle){ const n=+t.dataset.toggle; state.collapsed = state.collapsed.includes(n)? state.collapsed.filter(x=>x!==n) : [...state.collapsed,n]; save(); return previewFamily(n); }
+});
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closePreview(); });
+
+/* Barre d'outils */
+document.querySelectorAll("[data-level]").forEach(b=> b.onclick = ()=>{ state.level=b.dataset.level; save(); syncTools(); render(); });
+document.getElementById("essBtn").onclick = ()=>{ state.essOnly=!state.essOnly; save(); syncTools(); render(); };
+document.getElementById("search").oninput = e=>{ state.q=e.target.value.trim(); render(); };
+document.getElementById("restoreBtn").onclick = ()=>{ state.hidden=[]; save(); render(); };
+function syncTools(){
+  document.querySelectorAll("[data-level]").forEach(b=> b.setAttribute("aria-pressed", String(b.dataset.level===state.level)));
+  document.getElementById("essBtn").setAttribute("aria-pressed", String(state.essOnly));
+}
+
+/* Thèmes */
+document.querySelectorAll(".themes button").forEach(b=> b.onclick = ()=> setTheme(b.dataset.setTheme));
+function setTheme(t){
+  state.theme=t; save();
+  document.documentElement.dataset.theme=t;
+  document.querySelectorAll(".themes button").forEach(b=> b.setAttribute("aria-pressed", String(b.dataset.setTheme===t)));
+  document.documentElement.style.setProperty("--edges", t==="marches"?"straight":"curve");
+  render(); buildLegend(); buildSamples();
+}
+
+/* =========================================================
+   7. Légende et exemples
+   ========================================================= */
+function buildLegend(){
+  document.getElementById("legFams").innerHTML = FAMILIES.map(f=>`<div class="fam"><span class="fnum" style="background:var(--c${f.n})">${f.n}</span><i style="background:var(--c${f.n})"></i>${esc(f.name)}</div>`).join("");
+  document.getElementById("legSub").innerHTML = `<rect x="2" y="3" width="58" height="16" rx="8" style="fill:color-mix(in srgb, var(--c3) var(--tintSub), var(--surface));stroke:var(--c3)" stroke-width="1.4"/><text x="31" y="15" text-anchor="middle" font-size="9.5" font-weight="600" style="fill:var(--c3);font-family:var(--ft)">Inflation…</text>`;
+  document.getElementById("legShapes").innerHTML = Object.entries(SHAPES).map(([k,v])=>`<div class="lrow">${shapeIcon(k,"var(--text)",24)}${v}</div>`).join("");
+  const box = (inner,w=34,h=28)=>`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${inner}</svg>`;
+  document.getElementById("legMarks").innerHTML = [
+    [box(shape("circle",15,15,7.5,`style="fill:color-mix(in srgb, var(--text) 10%, var(--surface));stroke:var(--text)" stroke-width="1.6"`)+shape("circle",15,15,11.5,`fill="none" style="stroke:var(--gold)" stroke-width="2.4"`)+`<text x="27" y="11" font-size="11" style="fill:var(--gold)" font-weight="700" text-anchor="middle">★</text>`), "<b>Essentiel</b> : contour doré + étoile"],
+    [box(shape("circle",14,14,7.5,`style="fill:var(--text);stroke:var(--text)" stroke-width="1.6"`)+`<circle cx="24" cy="21" r="6" style="fill:var(--text);stroke:var(--surface)" stroke-width="1.5"/><path d="M21.3,21 l1.9,2 l3.5,-3.8" fill="none" style="stroke:var(--surface)" stroke-width="1.6" stroke-linecap="round"/>`), "<b>Appris</b> : forme pleine + coche"],
+    [box(`<line x1="3" y1="14" x2="26" y2="14" style="stroke:var(--muted)" stroke-width="2" stroke-dasharray="0.1 5" stroke-linecap="round"/><path d="M25,9 L32,14 L25,19 z" style="fill:var(--muted)"/>`), "<b>Prérequis</b> : pointillés fléchés, « à voir avant »"],
+    [box(`<rect x="2" y="6" width="30" height="16" rx="8" style="fill:var(--surface);stroke:var(--muted)" stroke-width="1.4" stroke-dasharray="4 3"/><text x="17" y="18" text-anchor="middle" font-size="10" style="fill:var(--muted)">⊘</text>`), "<b>Branche masquée</b> : pointillés gris, restaurable"],
+    [box(`<rect x="2" y="6" width="30" height="16" rx="8" style="fill:var(--c5)"/><text x="17" y="18" text-anchor="middle" font-size="9.5" font-weight="700" style="fill:var(--onfam)">+60</text>`), "<b>Branche repliée</b> : nombre de concepts cachés"]
+  ].map(([i,t])=>`<div class="lrow">${i}<span>${t}</span></div>`).join("");
+}
+function buildSamples(){
+  const rows = ["inflation","base","hyper"].map((id,i)=>{ const c=CONCEPTS.find(q=>q.id===id), learned=state.learned.includes(id);
+    return `<div class="li"><span class="order">${i+1}</span>${shapeIcon(c.s,"var(--c3)",22,learned)}<span class="t"><b>${esc(c.t)}</b></span>${lvlChip(c.lv)}${c.star?`<span class="chip gold"><span style="color:var(--gold)">★</span>Essentiel</span>`:""}${learned?`<span class="chip done">✓ Appris</span>`:""}</div>`; }).join("");
+  document.getElementById("sampleList").innerHTML = rows;
+  const learned = state.learned.includes("inflation");
+  document.getElementById("sampleHead").innerHTML = `<div class="crumb">Carte › Macroéconomie › Inflation et prix › <b>Inflation</b></div>
+    <h3>L'inflation 🎈</h3>
+    <div class="chips">${famChip(3)}<span class="chip">${shapeIcon("circle","var(--c3)",18,learned)}Concept, notion</span>${lvlChip("D")}<span class="chip gold"><span style="color:var(--gold)">★</span>Essentiel</span>${learned?`<span class="chip done">✓ Appris</span>`:""}</div>`;
+  document.getElementById("rules").innerHTML = [
+    ["Famille", `<b>Couleur</b> (12 teintes) + <b>numéro</b> 1 à 12 + nom écrit`],
+    ["Sous-branche", `Même couleur que la famille, <b>en plus clair</b>, pastille à contour`],
+    ["Nature", `<b>Forme</b> : ○ concept · △ théorie · ▢ méthode · ⬡ indicateur · ◇ piège · ⬭ événement · ⬠ acteur`],
+    ["Niveau", `<b>Badge</b> coloré + <b>lettre</b> : <span class="lvl" style="background:var(--lvD)">D</span> <span class="lvl" style="background:var(--lvI)">I</span> <span class="lvl" style="background:var(--lvE)">E</span>`],
+    ["Essentiel", `<b>Contour doré</b> + <b>★</b> + titre en gras`],
+    ["Appris", `<b>Forme pleine</b> + <b>coche ✓</b>`],
+    ["Prérequis", `<b>Pointillés fléchés</b> + liste « À voir avant » dans l'aperçu et la fiche`],
+    ["Masquée / repliée", `Pointillés gris ⊘ (restaurable) / bulle « +N » concepts cachés`]
+  ].map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join("");
+}
+
+/* Démarrage */
+syncTools();
+applyVB();
+setTheme(state.theme);
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>render());
+</script>
+</body>
+</html>

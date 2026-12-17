@@ -20,3 +20,5 @@ Carte interactive et pédagogique des fondements de l'analyse des marchés : mac
 - [`docs/phase-2/01-sitemap-et-navigation.md`](docs/phase-2/01-sitemap-et-navigation.md) : pages, URLs, navigation, gabarit des fiches
 - [`docs/phase-2/02-directions-artistiques.html`](docs/phase-2/02-directions-artistiques.html) : les 3 pistes visuelles (Atlas retenue)
 - [`docs/phase-2/03-arborescence-complete.md`](docs/phase-2/03-arborescence-complete.md) : les 497 concepts de la carte, avec leur URL
+- [`docs/phase-3/mini-carte-demo.html`](docs/phase-3/mini-carte-demo.html) : mini-carte de démonstration du système de repérage (à ouvrir dans un navigateur)
+- [`docs/phase-3/systeme-visuel.md`](docs/phase-3/systeme-visuel.md) : couleurs, formes, badges et règles du système visuel
