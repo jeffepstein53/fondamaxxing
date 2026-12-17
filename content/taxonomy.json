@@ -1,0 +1,446 @@
+{
+  "domaine": {
+    "nom": "Fondamaxxing",
+    "slug": "domaine"
+  },
+  "familles": [
+    {
+      "n": 1,
+      "slug": "fondations",
+      "nom": "Fondations et prérequis",
+      "court": "Fondations",
+      "intro": "Le niveau zéro. Tout ce qu'il faut savoir avant le reste, sans cours de maths ni de statistiques. Les rares notions chiffrées utiles (pourcentage, écart-type, corrélation…) sont expliquées simplement, directement dans les fiches qui en ont besoin.",
+      "sousBranches": [
+        {
+          "slug": "lire-les-donnees",
+          "nom": "Lire les données et les graphiques",
+          "ordre": 1
+        },
+        {
+          "slug": "argent-et-finance-de-base",
+          "nom": "Argent et finance de base",
+          "ordre": 2
+        },
+        {
+          "slug": "penser-comme-un-economiste",
+          "nom": "Penser comme un économiste",
+          "ordre": 3
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "microeconomie",
+      "nom": "Microéconomie",
+      "court": "Microéconomie",
+      "intro": "Comment décident les ménages et les entreprises, comment se forment les prix sur un marché.",
+      "sousBranches": [
+        {
+          "slug": "offre-demande-prix",
+          "nom": "Offre, demande et prix",
+          "ordre": 1
+        },
+        {
+          "slug": "comportement-des-agents",
+          "nom": "Comportement des agents",
+          "ordre": 2
+        },
+        {
+          "slug": "production-et-couts",
+          "nom": "Production, coûts et entreprises",
+          "ordre": 3
+        },
+        {
+          "slug": "structures-de-marche",
+          "nom": "Structures de marché",
+          "ordre": 4
+        },
+        {
+          "slug": "defaillances-de-marche",
+          "nom": "Défaillances de marché et information",
+          "ordre": 5
+        },
+        {
+          "slug": "travail-et-facteurs",
+          "nom": "Travail et facteurs de production",
+          "ordre": 6
+        },
+        {
+          "slug": "concurrence-et-regulation",
+          "nom": "Concurrence et régulation",
+          "ordre": 7
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "macroeconomie",
+      "nom": "Macroéconomie",
+      "court": "Macroéconomie",
+      "intro": "L'économie vue d'avion : croissance, inflation, emploi, cycles, budget de l'État, commerce mondial.",
+      "sousBranches": [
+        {
+          "slug": "mesurer-l-economie",
+          "nom": "Mesurer l'économie",
+          "ordre": 1
+        },
+        {
+          "slug": "croissance-long-terme",
+          "nom": "Croissance de long terme",
+          "ordre": 2
+        },
+        {
+          "slug": "cycles",
+          "nom": "Cycles économiques",
+          "ordre": 3
+        },
+        {
+          "slug": "inflation-et-prix",
+          "nom": "Inflation et prix",
+          "ordre": 4
+        },
+        {
+          "slug": "emploi-et-chomage",
+          "nom": "Emploi et chômage",
+          "ordre": 5
+        },
+        {
+          "slug": "politique-budgetaire",
+          "nom": "Politique budgétaire",
+          "ordre": 6
+        },
+        {
+          "slug": "economie-ouverte",
+          "nom": "Économie ouverte et commerce",
+          "ordre": 7
+        },
+        {
+          "slug": "defis-structurels",
+          "nom": "Grands défis structurels",
+          "ordre": 8
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "slug": "monnaie-et-taux",
+      "nom": "Monnaie, banques centrales et taux",
+      "court": "Monnaie et taux",
+      "intro": "Le moteur caché des marchés : qui crée l'argent, qui fixe son prix, et comment ça se propage partout.",
+      "sousBranches": [
+        {
+          "slug": "la-monnaie",
+          "nom": "La monnaie",
+          "ordre": 1
+        },
+        {
+          "slug": "banques-centrales",
+          "nom": "Banques centrales",
+          "ordre": 2
+        },
+        {
+          "slug": "politique-monetaire",
+          "nom": "Politique monétaire",
+          "ordre": 3
+        },
+        {
+          "slug": "taux-d-interet",
+          "nom": "Taux d'intérêt et courbe des taux",
+          "ordre": 4
+        },
+        {
+          "slug": "devises-et-change",
+          "nom": "Devises et change",
+          "ordre": 5
+        },
+        {
+          "slug": "stabilite-financiere",
+          "nom": "Banques et stabilité financière",
+          "ordre": 6
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "slug": "marches-et-instruments",
+      "nom": "Marchés et instruments",
+      "court": "Marchés",
+      "intro": "Où et comment se forment les prix : actions, obligations, devises, dérivés, fonds.",
+      "sousBranches": [
+        {
+          "slug": "fonctionnement",
+          "nom": "Fonctionnement des marchés",
+          "ordre": 1
+        },
+        {
+          "slug": "actions",
+          "nom": "Actions",
+          "ordre": 2
+        },
+        {
+          "slug": "obligations",
+          "nom": "Obligations",
+          "ordre": 3
+        },
+        {
+          "slug": "devises",
+          "nom": "Devises (Forex)",
+          "ordre": 4
+        },
+        {
+          "slug": "derives",
+          "nom": "Produits dérivés",
+          "ordre": 5
+        },
+        {
+          "slug": "fonds-et-enveloppes",
+          "nom": "Fonds et enveloppes",
+          "ordre": 6
+        },
+        {
+          "slug": "actifs-alternatifs",
+          "nom": "Actifs alternatifs",
+          "ordre": 7
+        },
+        {
+          "slug": "flux-et-intermarches",
+          "nom": "Flux, acteurs et intermarchés",
+          "ordre": 8
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "slug": "geopolitique",
+      "nom": "Géopolitique",
+      "court": "Géopolitique",
+      "intro": "Le jeu des puissances et son effet sur l'économie et les prix. Tous les points de vue sont présentés de façon factuelle. Les dossiers en cours sont marqués « à vérifier à la source ».",
+      "sousBranches": [
+        {
+          "slug": "fondamentaux",
+          "nom": "Comprendre la géopolitique",
+          "ordre": 1
+        },
+        {
+          "slug": "puissances-et-regions",
+          "nom": "Grandes puissances et régions",
+          "ordre": 2
+        },
+        {
+          "slug": "institutions",
+          "nom": "Institutions internationales",
+          "ordre": 3
+        },
+        {
+          "slug": "armes-economiques",
+          "nom": "Armes économiques et enjeux stratégiques",
+          "ordre": 4
+        },
+        {
+          "slug": "risque-et-marches",
+          "nom": "Risque géopolitique et marchés",
+          "ordre": 5
+        },
+        {
+          "slug": "dossiers-majeurs",
+          "nom": "Dossiers majeurs (évolutifs)",
+          "ordre": 6
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "slug": "matieres-premieres",
+      "nom": "Matières premières et énergie",
+      "court": "Matières premières",
+      "intro": "Pétrole, gaz, métaux, produits agricoles : là où l'économie réelle, la géopolitique et les marchés se croisent.",
+      "sousBranches": [
+        {
+          "slug": "bases",
+          "nom": "Les bases",
+          "ordre": 1
+        },
+        {
+          "slug": "energie",
+          "nom": "Énergie",
+          "ordre": 2
+        },
+        {
+          "slug": "metaux",
+          "nom": "Métaux",
+          "ordre": 3
+        },
+        {
+          "slug": "agricoles",
+          "nom": "Produits agricoles",
+          "ordre": 4
+        },
+        {
+          "slug": "liens-macro",
+          "nom": "Liens avec la macro",
+          "ordre": 5
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "slug": "analyse-technique",
+      "nom": "Analyse technique",
+      "court": "Analyse technique",
+      "intro": "Lire le comportement des prix sur un graphique. Ses forces, ses limites et le débat sur son efficacité sont présentés honnêtement.",
+      "sousBranches": [
+        {
+          "slug": "fondements",
+          "nom": "Fondements",
+          "ordre": 1
+        },
+        {
+          "slug": "tendances-et-structure",
+          "nom": "Tendances et structure",
+          "ordre": 2
+        },
+        {
+          "slug": "figures-chartistes",
+          "nom": "Figures chartistes",
+          "ordre": 3
+        },
+        {
+          "slug": "indicateurs",
+          "nom": "Indicateurs techniques",
+          "ordre": 4
+        },
+        {
+          "slug": "methodes-avancees",
+          "nom": "Méthodes avancées",
+          "ordre": 5
+        },
+        {
+          "slug": "pratique-du-trading",
+          "nom": "Pratique du trading",
+          "ordre": 6
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "slug": "finance-comportementale",
+      "nom": "Finance comportementale",
+      "court": "Finance comportementale",
+      "intro": "Pourquoi des gens intelligents prennent de mauvaises décisions avec leur argent, et comment s'en protéger.",
+      "sousBranches": [
+        {
+          "slug": "bases",
+          "nom": "Les bases",
+          "ordre": 1
+        },
+        {
+          "slug": "biais-cognitifs",
+          "nom": "Biais cognitifs",
+          "ordre": 2
+        },
+        {
+          "slug": "psychologie-des-foules",
+          "nom": "Psychologie des foules et marchés",
+          "ordre": 3
+        },
+        {
+          "slug": "discipline",
+          "nom": "Discipline et hygiène mentale",
+          "ordre": 4
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "slug": "risque-et-portefeuille",
+      "nom": "Risque et portefeuille",
+      "court": "Risque et portefeuille",
+      "intro": "La partie qui protège ton argent : mesurer le risque, diversifier, dimensionner, survivre.",
+      "sousBranches": [
+        {
+          "slug": "comprendre-le-risque",
+          "nom": "Comprendre le risque",
+          "ordre": 1
+        },
+        {
+          "slug": "mesures",
+          "nom": "Mesurer performance et risque",
+          "ordre": 2
+        },
+        {
+          "slug": "theories",
+          "nom": "Théories du portefeuille",
+          "ordre": 3
+        },
+        {
+          "slug": "construire",
+          "nom": "Construire un portefeuille",
+          "ordre": 4
+        },
+        {
+          "slug": "risque-du-trader",
+          "nom": "Le risque côté trader",
+          "ordre": 5
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "slug": "donnees-et-actualite",
+      "nom": "Données, indicateurs et actualité",
+      "court": "Données et actualité",
+      "intro": "La boîte à outils pratique : trouver les bons chiffres, lire l'actualité, transformer une info en analyse.",
+      "sousBranches": [
+        {
+          "slug": "sources",
+          "nom": "Sources fiables",
+          "ordre": 1
+        },
+        {
+          "slug": "calendrier-et-indicateurs",
+          "nom": "Calendrier et indicateurs clés",
+          "ordre": 2
+        },
+        {
+          "slug": "analyser-l-actualite",
+          "nom": "Analyser l'actualité comme un pro",
+          "ordre": 3
+        },
+        {
+          "slug": "ateliers",
+          "nom": "Ateliers pratiques (cas guidés)",
+          "ordre": 4
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "slug": "histoire-et-cadre",
+      "nom": "Histoire, cadre légal et grands débats",
+      "court": "Histoire et cadre",
+      "intro": "D'où l'on vient, ce que les crises nous ont appris, les règles du jeu et les questions qui divisent encore les experts. Les grands noms (Keynes, Friedman, Minsky…) apparaissent uniquement dans les fiches où leurs idées sont utiles.",
+      "sousBranches": [
+        {
+          "slug": "histoire-monetaire",
+          "nom": "Histoire monétaire",
+          "ordre": 1
+        },
+        {
+          "slug": "grandes-crises",
+          "nom": "Grandes crises (cas d'étude)",
+          "ordre": 2
+        },
+        {
+          "slug": "cadre-legal",
+          "nom": "Cadre légal et éthique",
+          "ordre": 3
+        },
+        {
+          "slug": "grands-debats",
+          "nom": "Grands débats",
+          "ordre": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "slug": "investisseur-long-terme",
+    "titre": "Investir à long terme",
+    "emoji": "🌳",
+    "pour": "Tu veux faire travailler ton épargne sur plusieurs années, comprendre les cycles et construire un portefeuille solide.",
+    "objectif": "À la fin, tu sais définir ton profil de risque, construire et rééquilibrer une allocation diversifiée, lire le cycle économique et ne pas te laisser piéger par tes émotions.",
+    "familles": ["fondations", "macroeconomie", "monnaie-et-taux", "marches-et-instruments", "risque-et-portefeuille", "finance-comportementale", "histoire-et-cadre"]
+  },
+  {
+    "slug": "trader-court-terme",
+    "titre": "Trader à court terme",
+    "emoji": "⚡",
+    "pour": "Tu veux prendre des positions sur quelques jours ou quelques semaines, avec une méthode et une gestion du risque stricte.",
+    "objectif": "À la fin, tu sais lire un graphique, bâtir un plan de trading, dimensionner tes positions, suivre le calendrier économique et tenir un journal pour progresser.",
+    "familles": ["fondations", "marches-et-instruments", "analyse-technique", "risque-et-portefeuille", "finance-comportementale", "donnees-et-actualite", "monnaie-et-taux"]
+  },
+  {
+    "slug": "comprendre-l-actualite",
+    "titre": "Comprendre l'actualité économique",
+    "emoji": "📰",
+    "pour": "Tu veux comprendre ce que veulent vraiment dire les gros titres : inflation, taux, crises, guerres commerciales, pétrole.",
+    "objectif": "À la fin, tu sais lire un communiqué de banque centrale, relier un événement géopolitique à ses effets sur les prix et distinguer le signal du bruit.",
+    "familles": ["fondations", "microeconomie", "macroeconomie", "monnaie-et-taux", "geopolitique", "matieres-premieres", "donnees-et-actualite", "histoire-et-cadre"]
+  },
+  {
+    "slug": "analyste-pro",
+    "titre": "Devenir analyste",
+    "emoji": "🎓",
+    "pour": "Tu vises le niveau professionnel : raisonner comme un économiste de marché ou un gérant, avec des méthodes et des données.",
+    "objectif": "À la fin, tu sais mener une analyse descendante complète, construire ton tableau de bord macro, bâtir des scénarios et rédiger une note d'analyste argumentée.",
+    "familles": ["fondations", "microeconomie", "macroeconomie", "monnaie-et-taux", "marches-et-instruments", "risque-et-portefeuille", "finance-comportementale", "analyse-technique", "geopolitique", "matieres-premieres", "donnees-et-actualite", "histoire-et-cadre"]
+  }
+]
