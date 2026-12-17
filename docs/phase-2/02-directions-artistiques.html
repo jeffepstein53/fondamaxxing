@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fondamaxxing · Phase 2 · Pistes de direction artistique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#E8EBF0;color:#1B1F27;font:16px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:30px 18px 70px}
+.top h1{font-size:30px;line-height:1.15;margin:0 0 8px}
+.top p{margin:6px 0;color:#454C5B;max-width:860px}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.jump a{padding:7px 14px;border-radius:999px;background:#fff;color:#1B1F27;text-decoration:none;font-weight:600;font-size:14px;border:1px solid #D3D8E1}
+
+/* ---------- Bloc d'une direction artistique ---------- */
+.da{margin-top:38px;border-radius:22px;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--ft);box-shadow:0 12px 44px rgba(15,20,30,.16)}
+.da-hd{padding:30px 32px 20px;border-bottom:1px solid var(--line)}
+.label{font:600 11.5px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.da h2{font-family:var(--fh);font-weight:var(--fhw);font-size:38px;line-height:1.05;margin:10px 0 8px;letter-spacing:var(--fls)}
+.da .tagline{margin:0;color:var(--muted);font-size:16.5px;max-width:760px}
+.kw{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.kw span{font-size:12.5px;padding:4px 11px;border-radius:var(--rp);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:330px 1fr}
+@media(max-width:940px){.grid{grid-template-columns:1fr}}
+.side{padding:24px 28px;border-right:1px solid var(--line)}
+@media(max-width:940px){.side{border-right:0;border-bottom:1px solid var(--line)}}
+.side .label{display:block;margin:22px 0 10px}
+.side .label:first-child{margin-top:0}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.sw div{height:46px;border-radius:var(--r);border:1px solid var(--line)}
+.sw small{display:block;font:500 10.5px/1.3 var(--fm);color:var(--muted);margin-top:5px}
+.typo .t1{font-family:var(--fh);font-weight:var(--fhw);font-size:28px;line-height:1.1;letter-spacing:var(--fls)}
+.typo .t2{font-size:15.5px;margin-top:6px}
+.typo .t3{font-family:var(--fm);font-size:13px;color:var(--muted);margin-top:6px}
+.side p{font-size:14.5px;margin:6px 0}
+.screens{padding:24px 28px}
+.screens .label{display:block;margin:0 0 10px}
+.frame{border:1px solid var(--line);border-radius:calc(var(--r) + 6px);background:var(--surface);overflow:hidden;margin-bottom:22px;box-shadow:var(--shadow)}
+.bar{display:flex;align-items:center;gap:16px;padding:11px 16px;border-bottom:1px solid var(--line);font-size:13px}
+.logo{font-family:var(--fh);font-weight:var(--fhw);font-size:18px;letter-spacing:var(--fls)}
+.logo b{color:var(--accent);font-weight:inherit}
+.links{display:flex;gap:14px;color:var(--muted)}
+.links span:first-child{color:var(--text);font-weight:600}
+.sp{flex:1}
+.search{padding:5px 12px;border:1px solid var(--line);border-radius:var(--rp);color:var(--muted);font-size:12px;min-width:150px}
+.theme{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:conic-gradient(var(--accent) 0 50%,var(--surface2) 0)}
+@media(max-width:700px){.links,.search{display:none}}
+.mapbox{position:relative;background:var(--mapbg)}
+.mapbox svg{display:block;width:100%;height:auto}
+.maptop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;padding:10px 10px 0}
+.legend{margin:0 10px 10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:7px 10px;font-size:11px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.legend i{font-style:normal;display:inline-flex;align-items:center;gap:4px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.prog{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:7px 11px;font-size:11.5px;min-width:150px}
+.prog .tr{display:block;height:6px;border-radius:9px;background:var(--surface2);margin-top:5px;overflow:hidden}
+.prog .tr b{display:block;height:100%;width:23%;background:var(--accent)}
+.tools{display:flex;gap:6px}
+.tools span{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:4px 9px;font-size:11.5px}
+.tools span.on{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
+.fiche{padding:20px 24px 24px}
+.crumb{font-size:12.5px;color:var(--muted)}
+.fh{margin:10px 0 4px}
+.fh h4{font-family:var(--fh);font-weight:var(--fhw);font-size:32px;line-height:1.08;margin:0;letter-spacing:var(--fls)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 16px}
+.chip{font-size:12px;padding:3px 10px;border-radius:var(--rp);border:1px solid var(--line);display:inline-flex;align-items:center;gap:6px}
+.fbody{display:grid;grid-template-columns:210px 1fr;gap:24px}
+@media(max-width:760px){.fbody{grid-template-columns:1fr}}
+.toc{font-size:13px;border-left:2px solid var(--line);padding-left:13px;align-self:start}
+.toc div{margin:5px 0;color:var(--muted)}
+.toc div.on{color:var(--text);font-weight:600;position:relative}
+.toc div.on:before{content:"";position:absolute;left:-15px;top:2px;bottom:2px;width:2px;background:var(--accent)}
+.lead{font-size:16.5px;margin:0 0 12px}
+.sec{font-family:var(--fh);font-weight:var(--fhw);font-size:21px;margin:16px 0 8px;letter-spacing:var(--fls)}
+.fbody p{margin:6px 0;font-size:15px}
+.arrow{color:var(--accent);font-weight:600}
+.callout{border-left:4px solid var(--accent);background:var(--surface2);padding:11px 13px;border-radius:0 var(--r) var(--r) 0;font-size:14px;margin-top:10px}
+.btns{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.btn{padding:8px 15px;border-radius:var(--rp);background:var(--accent);color:var(--onaccent);font-weight:600;font-size:13px}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.verdict{padding:18px 32px 28px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:22px;font-size:14.5px}
+.verdict .label{display:block;margin:6px 0 8px}
+.verdict ul{margin:0;padding-left:18px}
+.verdict li{margin:4px 0}
+@media(max-width:760px){.verdict{grid-template-columns:1fr}}
+.note{margin-top:38px;background:#fff;border-radius:18px;padding:22px 26px;border:1px solid #D3D8E1}
+.note h2{margin:0 0 8px;font-size:22px}
+.note p,.note li{color:#3A4150}
+
+/* ---------- Piste 1 : Salle des marchés (sombre natif) ---------- */
+.da1{
+  --bg:#0B0F17;--surface:#111827;--surface2:#1A2335;--text:#E6EAF2;--muted:#8C96AA;--line:#243047;
+  --accent:#38BDF8;--onaccent:#04121C;--center:#E6EAF2;--oncenter:#0B0F17;--onfam:#0B0F17;
+  --ft:Inter,system-ui,sans-serif;--fh:Inter,system-ui,sans-serif;--fhw:700;--fls:-.02em;--fm:"JetBrains Mono",ui-monospace,monospace;
+  --r:6px;--rp:6px;--shadow:none;
+  --f1:#7C9CFF;--f2:#2DD4BF;--f3:#FB7185;--f4:#C084FC;--gold:#FACC15;--lvD:#22C55E;--lvI:#F59E0B;--lvE:#EF4444;
+}
+.da1 .mapbox{background:#0D1320;background-image:linear-gradient(rgba(56,189,248,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.07) 1px,transparent 1px);background-size:28px 28px}
+
+/* ---------- Piste 2 : Atlas (clair natif, papier) ---------- */
+.da2{
+  --bg:#F4EFE4;--surface:#FBF8F1;--surface2:#EFE7D6;--text:#1E2A3F;--muted:#6E6A5E;--line:#DCD2BE;
+  --accent:#B5523B;--onaccent:#FFFFFF;--center:#1E2A3F;--oncenter:#FBF8F1;--onfam:#FFFFFF;
+  --ft:"Source Sans 3",system-ui,sans-serif;--fh:Fraunces,Georgia,serif;--fhw:600;--fls:-.01em;--fm:"Source Sans 3",system-ui,sans-serif;
+  --r:10px;--rp:999px;--shadow:0 1px 0 rgba(30,42,63,.06);
+  --f1:#2F5D8A;--f2:#2F7D6B;--f3:#B5523B;--f4:#7A4E9C;--gold:#B8860B;--lvD:#2E8B57;--lvI:#D97706;--lvE:#C0392B;
+}
+.da2 .mapbox{background:#F7F2E6;background-image:linear-gradient(rgba(110,106,94,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(110,106,94,.10) 1px,transparent 1px);background-size:40px 40px}
+
+/* ---------- Piste 3 : Néo-pédago (clair vif) ---------- */
+.da3{
+  --bg:#F5F6FB;--surface:#FFFFFF;--surface2:#EEF0FA;--text:#14162B;--muted:#5D6280;--line:#E2E5F0;
+  --accent:#5B5BF7;--onaccent:#FFFFFF;--center:#5B5BF7;--oncenter:#FFFFFF;--onfam:#FFFFFF;
+  --ft:Inter,system-ui,sans-serif;--fh:"Space Grotesk",Inter,sans-serif;--fhw:700;--fls:-.015em;--fm:"Space Grotesk",Inter,sans-serif;
+  --r:16px;--rp:999px;--shadow:0 8px 24px rgba(20,22,43,.07);
+  --f1:#4F7CFF;--f2:#10B3A3;--f3:#FF6B4A;--f4:#A35BFF;--gold:#F2B705;--lvD:#16A34A;--lvI:#F97316;--lvE:#DC2626;
+}
+.da3 .mapbox{background:#FAFBFF;background-image:radial-gradient(rgba(91,91,247,.16) 1.2px,transparent 1.3px);background-size:22px 22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <h1>Fondamaxxing · 3 pistes de direction artistique</h1>
+    <p>Ce sont des hypothèses. Tu peux en choisir une, ou demander un mélange (par exemple la mise en page de l'une avec la typographie d'une autre).</p>
+    <p>Quel que soit ton choix, <b>toutes les pistes restent disponibles dans le sélecteur de thème</b>, en plus d'un thème Clair et d'un thème Sombre neutres. Ton choix décide seulement du <b>thème par défaut</b> et du style des formes et des icônes.</p>
+    <p>Les mini-cartes ci-dessous sont des <b>exemples d'écrans</b>, pas encore le système de repérage définitif. Celui-ci sera présenté et testé en Phase 3.</p>
+    <div class="jump"><a href="#p1">1 · Salle des marchés</a><a href="#p2">2 · Atlas</a><a href="#p3">3 · Néo-pédago</a><a href="#reco">Recommandation</a></div>
+  </div>
+
+  <!-- ============ PISTE 1 ============ -->
+  <section class="da da1" id="p1" data-edges="straight" data-rx="8">
+    <div class="da-hd">
+      <span class="label">Piste 1 · sombre natif</span>
+      <h2>Salle des marchés</h2>
+      <p class="tagline">L'ambiance d'un écran de trader, en version calme et lisible. Fond très sombre, lignes fines, chiffres en police à chasse fixe. On se sent dans le cockpit d'un professionnel.</p>
+      <div class="kw"><span>pro</span><span>données</span><span>précision</span><span>nuit</span><span>cockpit</span></div>
+    </div>
+    <div class="grid">
+      <div class="side">
+        <span class="label">Palette</span>
+        <div class="sw">
+          <div style="background:#0B0F17"></div><div style="background:#111827"></div><div style="background:#E6EAF2"></div><div style="background:#38BDF8"></div>
+        </div>
+        <div class="sw" style="margin-top:2px"><small>#0B0F17<br>fond</small><small>#111827<br>surface</small><small>#E6EAF2<br>texte</small><small>#38BDF8<br>accent</small></div>
+        <span class="label">Typographie</span>
+        <div class="typo">
+          <div class="t1">Inter, titres serrés</div>
+          <div class="t2">Inter pour le texte : nette, très lisible à petite taille.</div>
+          <div class="t3">JetBrains Mono · 4,25 % · CPI · RSI(14)</div>
+        </div>
+        <span class="label">Formes et icônes</span>
+        <p>Angles presque droits (rayon 6 px), traits fins de 1,5 px, icônes au trait de type « terminal ». Fond quadrillé discret sur la carte.</p>
+        <span class="label">Animations</span>
+        <p>Très sobres : fondus courts, aucune animation décorative.</p>
+      </div>
+      <div class="screens">
+        <span class="label">Écran · la carte</span>
+        <div class="frame">
+          <div class="bar"><span class="logo">Fondama<b>xxing</b></span><span class="links"><span>Carte</span><span>Domaine</span><span>Parcours</span><span>Glossaire</span><span>Progression</span></span><span class="sp"></span><span class="search">🔍 Rechercher… Ctrl K</span><span class="theme" title="Thème"></span></div>
+          <div class="mapbox" data-map></div>
+        </div>
+        <span class="label">Écran · une fiche</span>
+        <div class="frame" data-fiche></div>
+      </div>
+    </div>
+    <div class="verdict">
+      <div><span class="label">Points forts</span><ul><li>Crédible et « pro », parfait pour le trading et le métier d'analyste.</li><li>Les chiffres en police fixe se lisent d'un coup d'œil.</li><li>Confortable le soir, en séance de marché.</li></ul></div>
+      <div><span class="label">Points de vigilance</span><ul><li>Peut intimider un vrai débutant.</li><li>Les longues fiches sur fond sombre fatiguent certains lecteurs : prévoir de basculer en clair en un clic.</li></ul></div>
+    </div>
+  </section>
+
+  <!-- ============ PISTE 2 ============ -->
+  <section class="da da2" id="p2" data-edges="curve" data-rx="12">
+    <div class="da-hd">
+      <span class="label">Piste 2 · clair natif</span>
+      <h2>Atlas</h2>
+      <p class="tagline">Un atlas moderne : papier chaud, encre bleu marine, titres à empattements comme un beau livre. La carte ressemble à une vraie carte du monde des idées, ce qui colle à la géopolitique et au mot « cartographie ».</p>
+      <div class="kw"><span>éditorial</span><span>savant</span><span>chaleureux</span><span>lecture longue</span><span>exploration</span></div>
+    </div>
+    <div class="grid">
+      <div class="side">
+        <span class="label">Palette</span>
+        <div class="sw">
+          <div style="background:#F4EFE4"></div><div style="background:#FBF8F1"></div><div style="background:#1E2A3F"></div><div style="background:#B5523B"></div>
+        </div>
+        <div class="sw" style="margin-top:2px"><small>#F4EFE4<br>papier</small><small>#FBF8F1<br>surface</small><small>#1E2A3F<br>encre</small><small>#B5523B<br>terracotta</small></div>
+        <span class="label">Typographie</span>
+        <div class="typo">
+          <div class="t1">Fraunces, titres de livre</div>
+          <div class="t2">Source Sans 3 pour le texte : très confortable pour lire longtemps.</div>
+          <div class="t3">Chiffres et étiquettes en Source Sans 3</div>
+        </div>
+        <span class="label">Formes et icônes</span>
+        <p>Angles doux (rayon 10 px), liens courbes comme des routes sur une carte, icônes façon gravure au trait d'encre. Quadrillage de méridiens très léger.</p>
+        <span class="label">Animations</span>
+        <p>Lentes et douces : la carte « glisse » vers le concept choisi.</p>
+      </div>
+      <div class="screens">
+        <span class="label">Écran · la carte</span>
+        <div class="frame">
+          <div class="bar"><span class="logo">Fondama<b>xxing</b></span><span class="links"><span>Carte</span><span>Domaine</span><span>Parcours</span><span>Glossaire</span><span>Progression</span></span><span class="sp"></span><span class="search">🔍 Rechercher… Ctrl K</span><span class="theme" title="Thème"></span></div>
+          <div class="mapbox" data-map></div>
+        </div>
+        <span class="label">Écran · une fiche</span>
+        <div class="frame" data-fiche></div>
+      </div>
+    </div>
+    <div class="verdict">
+      <div><span class="label">Points forts</span><ul><li>Le meilleur confort pour lire des fiches longues.</li><li>Sérieux et chaleureux à la fois.</li><li>Colle parfaitement à l'idée de carte et à la géopolitique.</li></ul></div>
+      <div><span class="label">Points de vigilance</span><ul><li>Plus sobre, moins « fun » : la motivation repose sur la qualité du contenu.</li><li>Les 12 couleurs des familles doivent rester bien contrastées sur fond papier (vérifié en Phase 3).</li></ul></div>
+    </div>
+  </section>
+
+  <!-- ============ PISTE 3 ============ -->
+  <section class="da da3" id="p3" data-edges="curve" data-rx="22">
+    <div class="da-hd">
+      <span class="label">Piste 3 · clair vif</span>
+      <h2>Néo-pédago</h2>
+      <p class="tagline">Une appli d'apprentissage moderne : blanc lumineux, couleurs franches, gros arrondis, progression qui récompense. L'énergie du nom « Fondamaxxing », avec la clarté d'un manuel bien fait.</p>
+      <div class="kw"><span>énergique</span><span>motivant</span><span>ultra clair</span><span>progression</span><span>moderne</span></div>
+    </div>
+    <div class="grid">
+      <div class="side">
+        <span class="label">Palette</span>
+        <div class="sw">
+          <div style="background:#F5F6FB"></div><div style="background:#FFFFFF"></div><div style="background:#14162B"></div><div style="background:#5B5BF7"></div>
+        </div>
+        <div class="sw" style="margin-top:2px"><small>#F5F6FB<br>fond</small><small>#FFFFFF<br>surface</small><small>#14162B<br>texte</small><small>#5B5BF7<br>indigo</small></div>
+        <span class="label">Typographie</span>
+        <div class="typo">
+          <div class="t1">Space Grotesk, titres ronds</div>
+          <div class="t2">Inter pour le texte : nette et neutre.</div>
+          <div class="t3">Space Grotesk · 23 % appris · 12/42</div>
+        </div>
+        <span class="label">Formes et icônes</span>
+        <p>Gros arrondis (rayon 16 px), ombres douces, icônes pleines et rondes. Fond à petits points sur la carte.</p>
+        <span class="label">Animations</span>
+        <p>Petites récompenses : la coche « rebondit » quand tu marques un concept appris, une animation discrète quand une branche atteint 100 %.</p>
+      </div>
+      <div class="screens">
+        <span class="label">Écran · la carte</span>
+        <div class="frame">
+          <div class="bar"><span class="logo">Fondama<b>xxing</b></span><span class="links"><span>Carte</span><span>Domaine</span><span>Parcours</span><span>Glossaire</span><span>Progression</span></span><span class="sp"></span><span class="search">🔍 Rechercher… Ctrl K</span><span class="theme" title="Thème"></span></div>
+          <div class="mapbox" data-map></div>
+        </div>
+        <span class="label">Écran · une fiche</span>
+        <div class="frame" data-fiche></div>
+      </div>
+    </div>
+    <div class="verdict">
+      <div><span class="label">Points forts</span><ul><li>Le plus accessible pour un novice complet.</li><li>La progression donne envie de revenir chaque jour.</li><li>Colle au ton du nom et au tutoiement.</li></ul></div>
+      <div><span class="label">Points de vigilance</span><ul><li>Mal dosé, ça peut faire « appli pour enfants » : il faut garder une typographie et une mise en page adultes.</li><li>Moins « finance pro » que la piste 1.</li></ul></div>
+    </div>
+  </section>
+
+  <div class="note" id="reco">
+    <h2>✅ Choix validé : Atlas par défaut</h2>
+    <p>Le site s'ouvrira en <b>Atlas</b>. Clair, Sombre, Salle des marchés et Néo-pédago restent disponibles dans le sélecteur de thème.</p>
+    <h2 style="margin-top:18px">Ma recommandation initiale (pour mémoire)</h2>
+    <p><b>Néo-pédago (piste 3) comme thème par défaut</b> : c'est la plus claire pour apprendre depuis zéro, et elle colle au nom du site. En complément, <b>Salle des marchés (piste 1) comme thème sombre</b> pour les séances du soir et le côté trading.</p>
+    <p>Atlas reste disponible dans le sélecteur. Si tu préfères un site plus « livre de référence », c'est elle qu'il faut prendre comme thème par défaut.</p>
+    <p>Mélanges possibles, par exemple : structure et progression de Néo-pédago + titres à empattements d'Atlas dans les fiches.</p>
+  </div>
+</div>
+
+<script>
+/* Mini-carte d'exemple, dessinée avec les variables du thème de chaque piste. */
+const CENTER = {x:320, y:205, label:"Fondamaxxing"};
+const FAMS = [
+  {id:"f1", x:180, y:118, label:"Macroéconomie"},
+  {id:"f2", x:460, y:118, label:"Monnaie et taux"},
+  {id:"f3", x:180, y:292, label:"Géopolitique"},
+  {id:"f4", x:460, y:292, label:"Analyse technique"}
+];
+const NODES = [
+  {f:"f1", x:58,  y:44,  s:"hex",     lv:"D", t:"PIB"},
+  {f:"f1", x:58,  y:156, s:"circle",  lv:"D", t:"Inflation", star:1, done:1},
+  {f:"f1", x:250, y:40,  s:"tri",     lv:"I", t:"Courbe de Phillips"},
+  {f:"f2", x:582, y:44,  s:"hex",     lv:"D", t:"Taux directeur", star:1},
+  {f:"f2", x:582, y:156, s:"pent",    lv:"D", t:"Fed", star:1},
+  {f:"f2", x:392, y:40,  s:"tri",     lv:"E", t:"Règle de Taylor"},
+  {f:"f3", x:58,  y:256, s:"circle",  lv:"I", t:"Sanctions", star:1},
+  {f:"f3", x:76,  y:366, s:"circle",  lv:"I", t:"Détroits stratégiques"},
+  {f:"f3", x:250, y:372, s:"capsule", lv:"I", t:"Rivalité USA-Chine"},
+  {f:"f4", x:584, y:256, s:"hex",     lv:"I", t:"RSI"},
+  {f:"f4", x:574, y:366, s:"square",  lv:"I", t:"Plan de trading", star:1},
+  {f:"f4", x:398, y:366, s:"diamond", lv:"I", t:"Fausse cassure", star:1}
+];
+const PREREQ = [[1,2],[3,5]]; // Inflation -> Phillips ; Taux directeur -> Taylor
+
+function shape(type, x, y, s, attrs){
+  if(type==="circle")  return `<circle cx="${x}" cy="${y}" r="${s}" ${attrs}/>`;
+  if(type==="square")  return `<rect x="${x-s}" y="${y-s}" width="${2*s}" height="${2*s}" rx="${(s*.38).toFixed(1)}" ${attrs}/>`;
+  if(type==="capsule") return `<rect x="${x-s*1.55}" y="${y-s*.85}" width="${s*3.1}" height="${s*1.7}" rx="${(s*.85).toFixed(1)}" ${attrs}/>`;
+  let p=[];
+  if(type==="tri")     p=[[x,y-s*1.22],[x+s*1.18,y+s*.82],[x-s*1.18,y+s*.82]];
+  if(type==="diamond") p=[[x,y-s*1.3],[x+s*1.18,y],[x,y+s*1.3],[x-s*1.18,y]];
+  if(type==="hex")  for(let k=0;k<6;k++){const a=Math.PI/180*(60*k);p.push([x+s*1.12*Math.cos(a),y+s*1.12*Math.sin(a)]);}
+  if(type==="pent") for(let k=0;k<5;k++){const a=Math.PI/180*(-90+72*k);p.push([x+s*1.17*Math.cos(a),y+s*1.17*Math.sin(a)]);}
+  return `<polygon points="${p.map(q=>q.map(v=>v.toFixed(1)).join(",")).join(" ")}" ${attrs}/>`;
+}
+function edge(a, b, mode, style){
+  if(mode==="straight") return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" ${style}/>`;
+  const mx=(a.x+b.x)/2, my=(a.y+b.y)/2, dx=b.x-a.x, dy=b.y-a.y;
+  const cx=mx-dy*.16, cy=my+dx*.16;
+  return `<path d="M${a.x},${a.y} Q${cx.toFixed(1)},${cy.toFixed(1)} ${b.x},${b.y}" fill="none" ${style}/>`;
+}
+function drawMap(section, idx){
+  const mode = section.dataset.edges, rx = +section.dataset.rx;
+  const S = 15;
+  let g = `<defs><marker id="arr${idx}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker></defs>`;
+  // liens centre -> familles
+  FAMS.forEach(f=>{ g += edge(CENTER, f, mode, `style="stroke:var(--${f.id})" stroke-width="3.2" stroke-opacity=".55"`); });
+  // liens familles -> concepts
+  NODES.forEach(n=>{ const f = FAMS.find(q=>q.id===n.f); g += edge(f, n, mode, `style="stroke:var(--${n.f})" stroke-width="1.7" stroke-opacity=".6"`); });
+  // prérequis en pointillés
+  PREREQ.forEach(([i,j])=>{ const a=NODES[i], b=NODES[j];
+    const k = 22/Math.hypot(b.x-a.x,b.y-a.y);
+    const a2={x:a.x+(b.x-a.x)*k, y:a.y+(b.y-a.y)*k}, b2={x:b.x-(b.x-a.x)*k, y:b.y-(b.y-a.y)*k};
+    g += edge(a2, b2, "straight", `style="stroke:var(--muted)" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arr${idx})"`);
+  });
+  // concepts
+  NODES.forEach(n=>{
+    if(n.star) g += shape(n.s, n.x, n.y, S+5.5, `fill="none" style="stroke:var(--gold)" stroke-width="2.6"`);
+    g += shape(n.s, n.x, n.y, S, `style="fill:var(--${n.f});stroke:var(--${n.f})" fill-opacity=".22" stroke-width="2"`);
+    const bx = n.x + S*.95 + 5, by = n.y - S*.95 - 4;
+    g += `<circle cx="${bx}" cy="${by}" r="7.5" style="fill:var(--lv${n.lv});stroke:var(--surface)" stroke-width="1.5"/>`;
+    g += `<text x="${bx}" y="${by+3.2}" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" style="font-family:var(--ft)">${n.lv}</text>`;
+    if(n.done){ const cx=n.x+S*.95+5, cy=n.y+S*.95+4;
+      g += `<circle cx="${cx}" cy="${cy}" r="7.5" style="fill:var(--text);stroke:var(--surface)" stroke-width="1.5"/>`;
+      g += `<path d="M${cx-3.4},${cy+.2} l2.3,2.4 l4.4,-4.8" fill="none" style="stroke:var(--surface)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>`; }
+    const ly = n.y + (n.s==="diamond"?S*1.3:S) + (n.star?19:15);
+    g += `<text x="${n.x}" y="${ly}" text-anchor="middle" font-size="11.5" style="fill:var(--text);font-family:var(--ft)">${n.t}</text>`;
+  });
+  // familles
+  FAMS.forEach(f=>{ const w = f.label.length*7.1+26;
+    g += `<rect x="${f.x-w/2}" y="${f.y-14}" width="${w}" height="28" rx="${Math.min(rx,14)}" style="fill:var(--${f.id})"/>`;
+    g += `<text x="${f.x}" y="${f.y+4.5}" text-anchor="middle" font-size="12.5" font-weight="700" style="fill:var(--onfam);font-family:var(--ft)">${f.label}</text>`; });
+  // centre
+  g += `<rect x="${CENTER.x-82}" y="${CENTER.y-24}" width="164" height="48" rx="${rx}" style="fill:var(--center)"/>`;
+  g += `<text x="${CENTER.x}" y="${CENTER.y+6}" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--oncenter);font-family:var(--fh)">${CENTER.label}</text>`;
+  const box = section.querySelector("[data-map]");
+  box.innerHTML = `<div class="maptop">
+      <div class="tools"><span class="on">Tous niveaux</span><span>Essentiels ★</span><span>⛶</span></div>
+      <div class="prog">Progression globale · 23 %<span class="tr"><b></b></span></div>
+    </div>
+    <svg viewBox="0 0 640 420" role="img" aria-label="Exemple de carte">${g}</svg>
+    <div class="legend">
+      <i>○ concept</i><i>△ théorie</i><i>▢ méthode</i><i>⬡ indicateur</i><i>◇ piège</i><i>⬭ événement</i><i>⬠ acteur</i>
+      <i><span class="dot" style="background:var(--lvD)"></span>D</i><i><span class="dot" style="background:var(--lvI)"></span>I</i><i><span class="dot" style="background:var(--lvE)"></span>E</i>
+      <i style="color:var(--gold);font-weight:700">◯ essentiel</i><i>✓ appris</i><i>┄ prérequis</i>
+    </div>`;
+}
+const FICHE = `
+  <div class="fiche">
+    <div class="crumb">Carte › Macroéconomie › Inflation et prix › <b>Inflation</b></div>
+    <div class="fh"><h4>L'inflation 🎈</h4></div>
+    <div class="chips">
+      <span class="chip"><span class="dot" style="background:var(--f1)"></span>Macroéconomie</span>
+      <span class="chip">○ Concept</span>
+      <span class="chip"><span class="dot" style="background:var(--lvD)"></span>Débutant</span>
+      <span class="chip" style="border-color:var(--gold);color:var(--text)"><span style="color:var(--gold)">◯</span> Essentiel</span>
+      <span class="chip">⏱ Lecture longue</span>
+    </div>
+    <div class="fbody">
+      <div class="toc">
+        <div style="font-weight:700;color:var(--text);margin-bottom:8px">SOMMAIRE</div>
+        <div class="on">1. C'est quoi ? 🧩</div><div>2. Avant de commencer 🧱</div><div>3. Pourquoi ça compte 💡</div><div>4. Comment ça marche ⚙️</div><div>5. Exemples réels 🌍</div><div>6. Passer à la pratique 🛠️</div><div>7. Erreurs classiques ⚠️</div><div>8. Niveau expert 🎓</div><div>9. Concepts liés 🔗</div><div>10. Conseils pratiques ✅</div>
+      </div>
+      <div>
+        <p class="lead">Imagine que ton billet de 10 € rétrécit un tout petit peu chaque année. Il a l'air pareil, mais il achète moins de choses. Ce rétrécissement invisible, c'est l'inflation.</p>
+        <div class="sec">1. C'est quoi, l'inflation ? 🧩</div>
+        <p>L'inflation (<i>inflation</i> en anglais), c'est la <b>hausse générale et durable des prix</b>.</p>
+        <p><span class="arrow">-></span> Avec le même argent, tu achètes moins de choses.</p>
+        <p><span class="arrow">-></span> Ton épargne qui dort perd de la valeur sans que tu le voies.</p>
+        <div class="callout"><b>En langage de pro :</b> on la mesure par la variation sur un an d'un indice des prix à la consommation.</div>
+        <div class="btns"><span class="btn">✓ Marquer comme appris</span><span class="btn ghost">Voir sur la carte</span></div>
+      </div>
+    </div>
+  </div>`;
+document.querySelectorAll(".da").forEach((sec,i)=>{ drawMap(sec,i); sec.querySelector("[data-fiche]").innerHTML = FICHE; });
+</script>
+</body>
+</html>
