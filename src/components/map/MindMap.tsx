@@ -327,7 +327,7 @@ export default function MindMap({ familles, concepts }: { familles: FamilleLite[
       if (n.kind !== "concept") continue;
       for (const p of n.c!.p) {
         const a = nodeById.get("c" + p); if (!a) continue;
-        const hot = selId === n.id || selId === a.id;
+        const hot = selId === n.id; // seulement « à voir avant » le concept sélectionné
         if (!hot && !showPre) continue;
         const ka = halfH(a.c!.n, S) + 6, kb = halfH(n.c!.n, S) + 10;
         const dirY = Math.sign(n.y - a.y) || 1;
@@ -618,6 +618,15 @@ export default function MindMap({ familles, concepts }: { familles: FamilleLite[
             {c.p.map((p, i) => <span key={p}>{i > 0 && ", "}<button onClick={() => goToConcept(p)}>{bySlug.get(p)?.t ?? p}</button></span>)}
           </p>
         )}
+        {(() => {
+          const deps = concepts.filter((x) => x.p.includes(c.s));
+          return deps.length ? (
+            <p className="pre"><b style={{ color: "var(--text)" }}>Ouvre la voie vers :</b>{" "}
+              {deps.slice(0, 6).map((d, i) => <span key={d.s}>{i > 0 && ", "}<button onClick={() => goToConcept(d.s)}>{d.t}</button></span>)}
+              {deps.length > 6 && <> et {deps.length - 6} autres</>}
+            </p>
+          ) : null;
+        })()}
         <p className="pre">Sous-branche : <a href={`/${f.slug}/${s.slug}`}>{s.nom}</a></p>
         <div className="actions">
           <a className="btn small" href={`/${f.slug}/${c.s}`}>Ouvrir la fiche →</a>
