@@ -8,6 +8,7 @@
 - **Sitemap et navigation** : validés.
 - **Clic sur un concept de la carte** : ouvre une carte d'aperçu, avec le bouton « Ouvrir la fiche ».
 - **Direction artistique par défaut** : **Atlas** (papier chaud, encre marine, titres Fraunces, texte Source Sans 3). Le sélecteur de thème proposera Atlas, Clair, Sombre, Salle des marchés et Néo-pédago.
+- **Arborescence** : validée (497 fiches, voir `03-arborescence-complete.md`).
 - **Sauvegarde** : dépôt GitHub `jeffepstein53/fondamaxxing`.
 
 ---
@@ -60,7 +61,7 @@ Navigation : ← fiche précédente | fiche suivante → (dans le parcours conse
 
 ## 1. L'arbre des pages
 
-Environ **600 pages** en tout : 12 familles, 67 sous-branches, 509 fiches de concept et les pages transversales.
+Environ **590 pages** en tout : 12 familles, 66 sous-branches, 497 fiches de concept et les pages transversales.
 La liste complète des URLs de concepts se trouve dans `03-arborescence-complete.md`.
 
 ```
@@ -147,9 +148,9 @@ Technique (invisible) : /sitemap.xml · /robots.txt
                │                         │
          12 familles ◄──────────────────┤ chaque palier pointe vers ses fiches
                │                         │
-         67 sous-branches                │
+         66 sous-branches                │
                │                         ▼
-         509 fiches ◄──── prérequis ────► fiches (y compris d'autres familles)
+         497 fiches ◄──── prérequis ────► fiches (y compris d'autres familles)
                │  ◄──── concepts liés ──►
                └──── termes ────► /glossaire ──► fiches
 ```

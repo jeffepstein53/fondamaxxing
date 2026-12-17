@@ -3,16 +3,17 @@
 > Rédigée par l'expert (persona 1), à valider **avant** toute rédaction de fiche.
 > Chaque ligne = une fiche = une page = une URL.
 
-## Révision 2 (suite à tes corrections)
+## Révisions 2 et 3 (suite à tes corrections) · ✅ arborescence validée
 
 - **Retiré** : la sous-branche « Maths de base » (10 fiches), la sous-branche « Statistiques et probabilités » (11 fiches) et « Écoles de pensée » (9 fiches).
-- **Déplacé plutôt que supprimé** (à confirmer). Ces cinq notions ne sont pas des cours de maths, et beaucoup d'autres fiches s'appuient dessus :
+- **Déplacé plutôt que supprimé** (✅ validé). Ces cinq notions ne sont pas des cours de maths, et beaucoup d'autres fiches s'appuient dessus :
   - *Intérêts composés* et *Valeur temps de l'argent* → 1.2 Argent et finance de base ;
   - *Corrélation n'est pas causalité* → 1.3 Penser comme un économiste ;
   - *Biais du survivant* → 9.2 Biais cognitifs ;
   - *Hypothèse d'instabilité financière de Minsky* → 3.3 Cycles économiques.
 - **Les notions chiffrées restantes** (pourcentage, écart-type, corrélation…) ne font plus l'objet de fiches. Elles sont expliquées simplement, en encadré, dans les fiches qui les utilisent (par exemple « Volatilité » explique l'écart-type).
-- **Total** : 509 fiches au lieu de 534.
+- **Retiré aussi** : la sous-branche « Figures majeures » (12 fiches). Les grands noms sont cités dans les fiches où leurs idées servent.
+- **Total** : 497 fiches au lieu de 534.
 
 ## Comment lire cette liste
 
@@ -672,7 +673,7 @@ Les couleurs des 12 familles seront fixées en Phase 3, sur une palette de 12 te
 ---
 
 ## 12. Histoire, cadre légal et grands débats · `/histoire-et-cadre`
-*D'où l'on vient, ce que les crises nous ont appris, les règles du jeu et les questions qui divisent encore les experts.*
+*D'où l'on vient, ce que les crises nous ont appris, les règles du jeu et les questions qui divisent encore les experts. Les grands noms (Keynes, Friedman, Minsky…) apparaissent uniquement dans les fiches où leurs idées sont utiles.*
 
 ### 12.1 Histoire monétaire · `/histoire-et-cadre/histoire-monetaire`
 - 🟢 ⬭ **Du troc à la monnaie fiduciaire (et ce que les historiens en débattent)** · `/histoire-et-cadre/du-troc-a-la-monnaie`
@@ -701,22 +702,7 @@ Les couleurs des 12 familles seront fixées en Phase 3, sur une palette de 12 te
 - 🔴 ⬭ **Faillites bancaires régionales américaines (2023)** · `/histoire-et-cadre/banques-regionales-2023`
 - ★ 🔴 △ **Ce que toutes les crises ont en commun** · `/histoire-et-cadre/schemas-des-crises`
 
-### 12.3 Figures majeures · `/histoire-et-cadre/figures-majeures`
-*Uniquement leurs idées et leurs apports documentés. Aucune anecdote ni citation non sourcée.*
-- 🟢 ⬠ **Adam Smith** · `/histoire-et-cadre/adam-smith`
-- 🟠 ⬠ **David Ricardo** · `/histoire-et-cadre/david-ricardo`
-- 🟠 ⬠ **Karl Marx** · `/histoire-et-cadre/karl-marx`
-- 🟠 ⬠ **John Maynard Keynes** · `/histoire-et-cadre/keynes`
-- 🟠 ⬠ **Friedrich Hayek** · `/histoire-et-cadre/hayek`
-- 🟠 ⬠ **Milton Friedman** · `/histoire-et-cadre/friedman`
-- 🔴 ⬠ **Hyman Minsky** · `/histoire-et-cadre/minsky`
-- 🟠 ⬠ **Daniel Kahneman et Amos Tversky** · `/histoire-et-cadre/kahneman-tversky`
-- 🟠 ⬠ **Charles Dow** · `/histoire-et-cadre/charles-dow`
-- 🟠 ⬠ **Benjamin Graham** · `/histoire-et-cadre/benjamin-graham`
-- 🔴 ⬠ **Grands banquiers centraux** · `/histoire-et-cadre/banquiers-centraux`
-- 🟠 ⬠ **Grands investisseurs et leurs philosophies** · `/histoire-et-cadre/grands-investisseurs`
-
-### 12.4 Cadre légal et éthique · `/histoire-et-cadre/cadre-legal`
+### 12.3 Cadre légal et éthique · `/histoire-et-cadre/cadre-legal`
 - 🟠 ⬠ **Régulateurs des marchés (AMF, ESMA, SEC)** · `/histoire-et-cadre/regulateurs`
 - 🟠 ○ **Protection de l'investisseur (MiFID II)** · `/histoire-et-cadre/protection-investisseur`
 - 🟢 ○ **Éducation financière ou conseil : la différence** · `/histoire-et-cadre/education-vs-conseil`
@@ -726,7 +712,7 @@ Les couleurs des 12 familles seront fixées en Phase 3, sur une palette de 12 te
 - 🟠 ○ **Finance durable et ESG** · `/histoire-et-cadre/esg`
 - 🔴 ○ **Conflits d'intérêts et éthique** · `/histoire-et-cadre/conflits-d-interets`
 
-### 12.5 Grands débats · `/histoire-et-cadre/grands-debats`
+### 12.4 Grands débats · `/histoire-et-cadre/grands-debats`
 *Chaque débat présente tous les camps, leurs arguments et ce que disent les données.*
 - ★ 🟠 ○ **Les marchés sont-ils efficients ?** · `/histoire-et-cadre/debat-efficience`
 - ★ 🟠 ○ **Peut-on battre le marché ?** · `/histoire-et-cadre/debat-battre-le-marche`
@@ -749,13 +735,13 @@ Chaque axe imposé par la méthode est couvert :
 | Concepts clés et vocabulaire | Toutes les familles + `/glossaire` |
 | Principes, lois, théories, modèles | Formes △ dans toutes les familles (Phillips, Taylor, Mundell, Markowitz, théorie des perspectives…) |
 | Méthodes, techniques, outils | Formes ▢ : 8.6, 10.4, 10.5, 11.3, lecture des banques centrales (4.3) |
-| Acteurs, institutions, écoles, personnages | 4.2, 6.2, 6.3, 7.2 (OPEP+), 11.1, 12.3, 12.4 |
+| Acteurs, institutions, écoles, personnages | 4.2, 6.2, 6.3, 7.2 (OPEP+), 11.1, 12.3 (régulateurs) ; les grands noms sont cités dans les fiches où leurs idées servent |
 | Histoire et évolution | 12.1, 12.2 |
-| Débats, controverses, limites, questions ouvertes | 12.5 + rubrique « Niveau expert » dans chaque fiche + concepts marqués « débattu » |
+| Débats, controverses, limites, questions ouvertes | 12.4 + rubrique « Niveau expert » dans chaque fiche + concepts marqués « débattu » |
 | Applications pratiques et cas d'étude | 11.4 (8 ateliers) + 12.2 (16 crises) + rubrique « Passer à la pratique » dans chaque fiche |
 | Erreurs courantes, pièges, idées reçues | Formes ◇ : environ 45 fiches dédiées + rubrique « Erreurs classiques » dans chaque fiche |
-| Cadre légal, éthique, réglementaire | 12.4, 4.6 (Bâle III), 2.7 (antitrust) |
-| Gestion du risque et sécurité | Famille 10 entière + 5.5 (CFD) + arnaques (12.4) |
+| Cadre légal, éthique, réglementaire | 12.3, 4.6 (Bâle III), 2.7 (antitrust) |
+| Gestion du risque et sécurité | Famille 10 entière + 5.5 (CFD) + arnaques (12.3) |
 | Niveaux et parcours d'apprentissage | Badges 🟢🟠🔴 + `/parcours` + 4 parcours par profil |
 
 Tes quatre usages sont tous servis dès le niveau intermédiaire :
@@ -799,13 +785,13 @@ Décompte calculé automatiquement sur cette liste (aucune adresse en double) :
 | 9. Finance comportementale | 33 | 14 | 9 | 20 | 4 |
 | 10. Risque et portefeuille | 38 | 20 | 11 | 15 | 12 |
 | 11. Données, indicateurs et actualité | 33 | 12 | 3 | 22 | 8 |
-| 12. Histoire, cadre légal et grands débats | 51 | 10 | 5 | 31 | 15 |
-| **Total** | **509** | **169** | **98** | **287** | **124** |
+| 12. Histoire, cadre légal et grands débats | 39 | 10 | 4 | 22 | 13 |
+| **Total** | **497** | **169** | **97** | **278** | **122** |
 
-Soit **509 fiches longues**, réparties dans **67 sous-branches**. C'est un très gros chantier : la rédaction prendra environ 15 lots, sur plusieurs séances de travail.
+Soit **497 fiches longues**, réparties dans **66 sous-branches**. C'est un très gros chantier : la rédaction prendra environ 14 lots, sur plusieurs séances de travail.
 
 Ordre de rédaction proposé (un lot = une famille, ou une moitié de famille pour les plus grosses). Dans chaque lot, les fiches ★ passent en premier :
 
-1. Fondations + Microéconomie → 2. Macroéconomie (2 lots) → 3. Monnaie et taux (2 lots) → 4. Marchés (2 lots) → 5. Risque et portefeuille → 6. Finance comportementale → 7. Analyse technique → 8. Géopolitique → 9. Matières premières → 10. Données et actualité → 11. Histoire, cadre et débats (2 lots).
+1. Fondations + Microéconomie → 2. Macroéconomie (2 lots) → 3. Monnaie et taux (2 lots) → 4. Marchés (2 lots) → 5. Risque et portefeuille → 6. Finance comportementale → 7. Analyse technique → 8. Géopolitique → 9. Matières premières → 10. Données et actualité → 11. Histoire, cadre et débats.
 
 Cet ordre suit le parcours conseillé : chaque lot s'appuie sur des fiches déjà écrites, ce qui permet de faire des liens réels.
