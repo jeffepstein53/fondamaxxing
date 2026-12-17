@@ -5,8 +5,8 @@ ordre: 2
 nature: concept
 niveau: debutant
 essentiel: false
-resume: ""
-prerequis: []
+resume: "Le bilan est la photo d'un patrimoine à un instant donné : ce qu'on possède (l'actif) face à ce qu'on doit et à ce qui appartient vraiment au propriétaire (le passif)."
+prerequis: ["revenu-epargne-investissement"]
 lies: []
 statut: a-rediger
 ---

@@ -5,8 +5,8 @@ ordre: 1
 nature: concept
 niveau: intermediaire
 essentiel: false
-resume: ""
-prerequis: []
+resume: "Le salaire se forme à la rencontre des employeurs et des travailleurs ; sur la durée, il dépend surtout de la productivité, mais aussi des règles, des négociations et du pouvoir de chacun."
+prerequis: ["offre-et-demande"]
 lies: []
 statut: a-rediger
 ---

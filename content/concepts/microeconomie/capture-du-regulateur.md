@@ -5,8 +5,8 @@ ordre: 3
 nature: piege
 niveau: expert
 essentiel: false
-resume: ""
-prerequis: []
+resume: "Le risque qu'un régulateur finisse par servir les intérêts du secteur qu'il surveille plutôt que l'intérêt général."
+prerequis: ["regulation-sectorielle"]
 lies: []
 statut: a-rediger
 ---

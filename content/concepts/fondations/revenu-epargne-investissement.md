@@ -5,7 +5,7 @@ ordre: 1
 nature: concept
 niveau: debutant
 essentiel: false
-resume: ""
+resume: "Ce qu'on gagne (revenu) se partage entre ce qu'on dépense et ce qu'on met de côté (épargne) ; l'investissement, c'est utiliser cette épargne pour produire ou rapporter plus tard."
 prerequis: []
 lies: []
 statut: a-rediger
