@@ -1,6 +1,6 @@
 ---
 titre: "Institutions et croissance"
-emoji: "🏛️"
+emoji: "📜"
 anglais: "institutions and growth"
 sousBranche: croissance-long-terme
 ordre: 6

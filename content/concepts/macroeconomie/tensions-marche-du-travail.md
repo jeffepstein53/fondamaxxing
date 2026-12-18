@@ -1,6 +1,6 @@
 ---
 titre: "Tensions sur le marché du travail"
-emoji: "🔥"
+emoji: "🌡️"
 anglais: "labor market tightness"
 sousBranche: emploi-et-chomage
 ordre: 6
