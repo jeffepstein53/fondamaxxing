@@ -116,4 +116,4 @@ L'endettement mondial est l'un des grands sujets de fond de l'économie actuelle
 - Institute of International Finance : *Global Debt Monitor*.
 - C. Reinhart et K. Rogoff, *This Time Is Different: Eight Centuries of Financial Folly* (2009).
 - A. Mian, L. Straub et A. Sufi, « Indebted Demand », *Quarterly Journal of Economics*, 2021.
-- Banque des règlements internationales : statistiques sur le crédit.
+- Banque des règlements internationaux : statistiques sur le crédit.

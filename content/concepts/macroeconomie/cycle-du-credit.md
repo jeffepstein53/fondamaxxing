@@ -98,7 +98,7 @@ Pour situer le cycle du crédit :
 
 ## 8. Niveau expert 🎓
 
-- **Le cycle financier.** Des économistes de la Banque des règlements internationales, notamment Claudio Borio, ont montré que le cycle du crédit et des prix immobiliers est souvent **plus long** que le cycle économique classique, de l'ordre de 15 à 20 ans, et que ses sommets coïncident souvent avec des crises bancaires.
+- **Le cycle financier.** Des économistes de la Banque des règlements internationaux, notamment Claudio Borio, ont montré que le cycle du crédit et des prix immobiliers est souvent **plus long** que le cycle économique classique, de l'ordre de 15 à 20 ans, et que ses sommets coïncident souvent avec des crises bancaires.
 - **L'écart crédit/PIB.** L'écart entre le ratio crédit/PIB et sa tendance de long terme est un indicateur suivi par les régulateurs pour décider d'exiger plus de fonds propres aux banques en période de boom (le « coussin contracyclique »).
 
 ## 9. Concepts liés 🔗

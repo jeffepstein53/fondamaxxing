@@ -110,6 +110,6 @@ Les devises sont au carrefour de toutes les forces macroéconomiques : taux, cro
 ## Sources 📚
 
 - R. Meese et K. Rogoff, « Empirical Exchange Rate Models of the Seventies », *Journal of International Economics*, 1983.
-- Banque des règlements internationales : *Triennial Central Bank Survey* (marché des changes).
+- Banque des règlements internationaux : *Triennial Central Bank Survey* (marché des changes).
 - BCE : taux de change de référence de l'euro.
 - Banque nationale suisse : interventions sur le marché des changes.
