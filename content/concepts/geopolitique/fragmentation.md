@@ -1,6 +1,6 @@
 ---
 titre: "Relocalisation et fragmentation des échanges"
-emoji: "🧩"
+emoji: "🏭"
 anglais: "reshoring and geoeconomic fragmentation"
 sousBranche: armes-economiques
 ordre: 9
