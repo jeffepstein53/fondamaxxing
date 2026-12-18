@@ -12,7 +12,7 @@ Carte interactive et pédagogique des fondements de l'analyse des marchés : mac
 | 2 | Sitemap, directions artistiques, arborescence complète | ✅ validée |
 | 3 | Système de repérage visuel (mini-carte + légende) | ✅ validée |
 | 4 | Construction du site, de la carte, des routes et des thèmes | ✅ validée |
-| 5 | Rédaction des fiches par lots | 🔄 lot 1 ✅ (Fondations + Microéconomie) · lot 2 en cours (Macroéconomie : 20 essentiels rédigés) |
+| 5 | Rédaction des fiches par lots | 🔄 lot 1 ✅ (Fondations + Microéconomie) · lot 2 ✅ (Macroéconomie, 62 fiches) · lot 3 à venir (Monnaie et taux) |
 | 6 | Déploiement Vercel et vérification finale | ⏳ |
 
 ## Documents de travail
