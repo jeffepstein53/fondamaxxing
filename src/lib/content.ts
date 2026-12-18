@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import type { Concept, ConceptLite, ConceptMeta, Famille, FamilleLite } from "./types";
+import { typoDeep, typoFr } from "./typo";
 
 const CONTENT = path.join(process.cwd(), "content");
 
@@ -18,7 +19,7 @@ export const LEARN_ORDER = [
 
 let _tax: { familles: Famille[] } | null = null;
 export function getTaxonomy() {
-  if (!_tax) _tax = JSON.parse(fs.readFileSync(path.join(CONTENT, "taxonomy.json"), "utf8"));
+  if (!_tax) _tax = typoDeep(JSON.parse(fs.readFileSync(path.join(CONTENT, "taxonomy.json"), "utf8")));
   return _tax!;
 }
 export const getFamilles = () => getTaxonomy().familles;
@@ -37,7 +38,7 @@ function loadAll(): Concept[] {
       const { data, content } = matter(raw);
       out.push({
         slug: file.replace(/\.md$/, ""),
-        titre: String(data.titre),
+        titre: typoFr(String(data.titre)),
         famille: fam.slug,
         familleN: fam.n,
         sousBranche: String(data.sousBranche),
@@ -45,7 +46,7 @@ function loadAll(): Concept[] {
         nature: data.nature,
         niveau: data.niveau,
         essentiel: Boolean(data.essentiel),
-        resume: String(data.resume ?? ""),
+        resume: typoFr(String(data.resume ?? "")),
         prerequis: (data.prerequis ?? []) as string[],
         lies: (data.lies ?? []) as string[],
         statut: data.statut === "redige" ? "redige" : "a-rediger",
@@ -83,7 +84,7 @@ export function readContentFile(rel: string) {
   return fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
 }
 export function readJson<T>(rel: string): T {
-  return JSON.parse(fs.readFileSync(path.join(CONTENT, rel), "utf8")) as T;
+  return typoDeep(JSON.parse(fs.readFileSync(path.join(CONTENT, rel), "utf8")) as T);
 }
 
 /** Familles à connaître avant d'aborder une famille (prérequis entre familles, validés en Phase 2). */

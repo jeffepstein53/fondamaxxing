@@ -6,6 +6,7 @@ import remarkRehype from "remark-rehype";
 import rehypeRaw from "rehype-raw";
 import rehypeSlug from "rehype-slug";
 import rehypeStringify from "rehype-stringify";
+import { rehypeTypoFr } from "./typo";
 
 export interface TocItem { id: string; text: string }
 export type Part = { html: string } | { slot: string };
@@ -29,6 +30,7 @@ export async function renderMarkdown(md: string) {
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypeRaw)
     .use(rehypeSlug)
+    .use(rehypeTypoFr)
     .use(rehypeStringify)
     .process(src);
   const html = String(file);
