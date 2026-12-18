@@ -172,6 +172,8 @@ h1, h2, h3, h4 { font-family: var(--fh); font-weight: var(--fhw); letter-spacing
 .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; line-height: 1.2; padding: 4px 10px; border-radius: 999px;
   border: 1px solid var(--line); background: var(--surface); color: var(--text); white-space: nowrap; text-decoration: none; }
 .chip svg { flex: none; }
+.chip { max-width: 100%; }
+.chip.en { white-space: normal; border-radius: 14px; }
 .chip.gold { border-color: var(--gold); }
 .chip.done { background: var(--text); color: var(--surface); border-color: var(--text); }
 .fnum { display: inline-grid; place-items: center; min-width: 20px; height: 20px; border-radius: 999px; padding: 0 4px; font: 700 11.5px/1 var(--font-inter), sans-serif; color: var(--onfam); }
@@ -205,7 +207,7 @@ h1, h2, h3, h4 { font-family: var(--fh); font-weight: var(--fhw); letter-spacing
 .fiche-head { border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 26px; }
 .fiche-head .page-title { margin-bottom: 12px; }
 .fiche-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 40px; align-items: start; }
-@media (max-width: 960px) { .fiche-layout { grid-template-columns: 1fr; gap: 10px; } }
+@media (max-width: 960px) { .fiche-layout { grid-template-columns: minmax(0, 1fr); gap: 10px; } }
 .toc { position: sticky; top: calc(var(--header-h) + 18px); font-size: 14.5px; }
 .toc .label { display: block; margin-bottom: 10px; }
 .toc ol { list-style: none; margin: 0; padding: 0 0 0 12px; border-left: 2px solid var(--line); }
@@ -216,7 +218,7 @@ h1, h2, h3, h4 { font-family: var(--fh); font-weight: var(--fhw); letter-spacing
 @media (max-width: 960px) { .toc { position: static; } .toc details { border: 1px solid var(--line); border-radius: var(--r); padding: 10px 14px; background: var(--surface); } }
 .toc summary { cursor: pointer; font-weight: 600; }
 
-.prose { max-width: 720px; font-size: 18px; }
+.prose { max-width: 720px; min-width: 0; font-size: 18px; }
 .prose > p:first-child { font-size: 20px; }
 .prose h2 { font-size: 28px; margin: 44px 0 12px; padding-top: 4px; }
 .prose h3 { font-size: 21px; margin: 28px 0 8px; }

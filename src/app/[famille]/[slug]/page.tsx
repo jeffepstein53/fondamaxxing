@@ -119,7 +119,7 @@ async function ConceptPage({ c, f, sub }: { c: NonNullable<ReturnType<typeof get
           <LevelChip niveau={c.niveau} />
           {c.essentiel && <EssChip />}
           <LearnedChip slug={c.slug} />
-          {c.anglais && <span className="chip" title="Terme anglais">🇬🇧 <i>{c.anglais}</i></span>}
+          {c.anglais && <span className="chip en" title="Terme anglais">🇬🇧 <i>{c.anglais}</i></span>}
         </div>
         <div className="actions" style={{ marginTop: 14 }}>
           <LearnButton slug={c.slug} />
