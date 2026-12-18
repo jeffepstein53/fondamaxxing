@@ -1,6 +1,6 @@
 ---
 titre: "Vagues d'Elliott (contestées)"
-emoji: "🌊"
+emoji: "🎼"
 anglais: "Elliott Wave Theory (controversial)"
 sousBranche: methodes-avancees
 ordre: 3
