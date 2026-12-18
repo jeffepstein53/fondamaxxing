@@ -230,6 +230,18 @@ h1, h2, h3, h4 { font-family: var(--fh); font-weight: var(--fhw); letter-spacing
 .prose blockquote p { margin: 6px 0; }
 .prose table { border-collapse: collapse; width: 100%; font-size: 16px; margin: 16px 0; display: block; overflow-x: auto; }
 .prose th, .prose td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+/* Petits écrans : tableaux plus compacts, césure française, et ombre d'indication quand il reste du contenu à faire défiler. */
+@media (max-width: 600px) {
+  .prose table {
+    font-size: 14.5px; line-height: 1.45;
+    background:
+      linear-gradient(to right, var(--bg) 30%, transparent) left center / 32px 100% no-repeat local,
+      linear-gradient(to left, var(--bg) 30%, transparent) right center / 32px 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--text) 22%, transparent), transparent) left center / 12px 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--text) 22%, transparent), transparent) right center / 12px 100% no-repeat scroll;
+  }
+  .prose th, .prose td { padding: 6px 7px; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+}
 .prose th { background: var(--surface2); }
 .prose code { font-family: var(--font-mono), monospace; font-size: .9em; background: var(--surface2); padding: 1px 5px; border-radius: 5px; }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0; }
