@@ -78,7 +78,7 @@ Les « superprévisionnistes » étudiés par Tetlock et Gardner (2015) partagen
 
 ## 5. Exemples réels 🌍
 
-- **Shell et les années 1970** : l'exercice de scénarios a conduit l'entreprise à envisager un monde où l'offre de pétrole pouvait être contrainte (récit à vérifier).
+- **Shell et les années 1970** : l'exercice de scénarios a conduit l'entreprise à envisager un monde où l'offre de pétrole pouvait être contrainte [à vérifier à la source].
 - **Les banques centrales et institutions internationales** utilisent des scénarios alternatifs dans leurs rapports de stabilité financière (par exemple l'ampleur de chocs énergétiques) [à vérifier à la source].
 - **Les gérants** pratiquent des « stress tests géopolitiques » : que devient le portefeuille si le pétrole double, si une devise chute de 20 %, si un marché ferme.
 
