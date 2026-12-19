@@ -1,6 +1,6 @@
 ---
 titre: "Externalités"
-emoji: "🏭"
+emoji: "🌫️"
 anglais: "externalities"
 sousBranche: defaillances-de-marche
 ordre: 1
